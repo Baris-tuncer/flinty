@@ -1,56 +1,105 @@
-import { useFonts } from 'expo-font';
-import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
+import { useEffect, useRef } from 'react';
+import { StatusBar, Platform } from 'react-native';
+import { Stack, useRouter, useSegments } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { useEffect } from 'react';
-import 'react-native-reanimated';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { AuthProvider, useAuth } from '../src/contexts/AuthContext';
+import { Colors } from '../src/constants/theme';
+import '../src/i18n';
 
-import { useColorScheme } from '@/components/useColorScheme';
+export { ErrorBoundary } from 'expo-router';
 
-export {
-  // Catch any errors thrown by the Layout component.
-  ErrorBoundary,
-} from 'expo-router';
-
-export const unstable_settings = {
-  // Ensure that reloading on `/modal` keeps a back button present.
-  anchor: '(tabs)',
-};
-
-// Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
 
-export default function RootLayout() {
-  const [loaded, error] = useFonts({
-    SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
-  });
-
-  // Expo Router uses Error Boundaries to catch errors in the navigation tree.
-  useEffect(() => {
-    if (error) throw error;
-  }, [error]);
-
-  useEffect(() => {
-    if (loaded) {
-      SplashScreen.hideAsync();
-    }
-  }, [loaded]);
-
-  if (!loaded) {
-    return null;
-  }
-
-  return <RootLayoutNav />;
-}
-
 function RootLayoutNav() {
-  const colorScheme = useColorScheme();
+  const { session, profile, loading } = useAuth();
+  const segments = useSegments();
+  const router = useRouter();
+  const hasNavigated = useRef(false);
+
+  useEffect(() => {
+    if (loading) return;
+
+    SplashScreen.hideAsync();
+
+    // Let welcome screen play its animation before redirecting
+    const inWelcome = segments[0] === 'welcome' || segments[0] === undefined;
+    if (inWelcome) return;
+
+    const inAuthGroup = segments[0] === 'auth';
+    const inOnboarding = segments[0] === 'onboarding';
+
+    if (!session) {
+      if (!inAuthGroup) {
+        router.replace('/auth/login');
+      }
+    } else if (!profile?.is_onboarded) {
+      if (!inOnboarding) {
+        router.replace('/onboarding');
+      }
+    } else {
+      if (inAuthGroup || inOnboarding) {
+        router.replace('/(tabs)');
+      }
+    }
+  }, [session, profile, loading, segments]);
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal' }} />
+    <>
+      <StatusBar barStyle="dark-content" {...(Platform.OS === 'android' ? { backgroundColor: Colors.background } : {})} />
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          contentStyle: { backgroundColor: Colors.background },
+          animation: 'fade',
+        }}
+      >
+        <Stack.Screen name="index" />
+        <Stack.Screen name="welcome" options={{ animation: 'none' }} />
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="auth/login" options={{ animation: 'none' }} />
+        <Stack.Screen name="onboarding/index" options={{ animation: 'none' }} />
+        <Stack.Screen
+          name="chat/[id]"
+          options={{
+            animation: 'slide_from_right',
+          }}
+        />
+        <Stack.Screen
+          name="legal/privacy-policy"
+          options={{
+            animation: 'slide_from_right',
+          }}
+        />
+        <Stack.Screen
+          name="legal/terms"
+          options={{
+            animation: 'slide_from_right',
+          }}
+        />
+        <Stack.Screen
+          name="admin/index"
+          options={{
+            animation: 'slide_from_right',
+          }}
+        />
+        <Stack.Screen
+          name="admin/messages"
+          options={{
+            animation: 'slide_from_right',
+          }}
+        />
       </Stack>
-    </ThemeProvider>
+    </>
+  );
+}
+
+export default function RootLayout() {
+  return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <AuthProvider>
+        <RootLayoutNav />
+      </AuthProvider>
+    </GestureHandlerRootView>
   );
 }

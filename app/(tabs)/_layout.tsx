@@ -1,70 +1,92 @@
-import { SymbolView } from 'expo-symbols';
-import { Link, Tabs } from 'expo-router';
-import { Platform, Pressable } from 'react-native';
+import { Tabs } from 'expo-router';
+import { useTranslation } from 'react-i18next';
+import { Compass, Heart, MessageCircle, User, Settings } from 'lucide-react-native';
+import { Colors } from '../../src/constants/theme';
+import { usePushNotifications } from '../../src/hooks/usePushNotifications';
+import { UnreadProvider, useUnread } from '../../src/contexts/UnreadContext';
 
-import Colors from '@/constants/Colors';
-import { useColorScheme } from '@/components/useColorScheme';
-import { useClientOnlyValue } from '@/components/useClientOnlyValue';
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+function TabLayoutInner() {
+  const { t } = useTranslation();
+  const { unreadMessages, pendingRequests, pendingLikes } = useUnread();
+  usePushNotifications();
 
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme].tint,
-        // Disable the static render of the header on web
-        // to prevent a hydration error in React Navigation v6.
-        headerShown: useClientOnlyValue(false, true),
-      }}>
+        headerShown: false,
+        tabBarActiveTintColor: Colors.accent,
+        tabBarInactiveTintColor: Colors.textTertiary,
+        tabBarStyle: {
+          backgroundColor: Colors.background,
+          borderTopColor: Colors.border,
+          borderTopWidth: 1,
+          height: 85,
+          paddingBottom: 28,
+          paddingTop: 8,
+        },
+        tabBarLabelStyle: {
+          fontSize: 11,
+          fontWeight: '500',
+        },
+      }}
+    >
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Tab One',
-          tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{
-                ios: 'chevron.left.forwardslash.chevron.right',
-                android: 'code',
-                web: 'code',
-              }}
-              tintColor={color}
-              size={28}
-            />
-          ),
-          headerRight: () => (
-            <Link href="/modal" asChild>
-              <Pressable style={{ marginRight: 15 }}>
-                {({ pressed }) => (
-                  <SymbolView
-                    name={{ ios: 'info.circle', android: 'info', web: 'info' }}
-                    size={25}
-                    tintColor={Colors[colorScheme].text}
-                    style={{ opacity: pressed ? 0.5 : 1 }}
-                  />
-                )}
-              </Pressable>
-            </Link>
+          title: t('tabs.discover'),
+          tabBarIcon: ({ color, size }) => (
+            <Compass size={size} color={color} strokeWidth={1.5} />
           ),
         }}
       />
       <Tabs.Screen
-        name="two"
+        name="requests"
         options={{
-          title: 'Tab Two',
-          tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{
-                ios: 'chevron.left.forwardslash.chevron.right',
-                android: 'code',
-                web: 'code',
-              }}
-              tintColor={color}
-              size={28}
-            />
+          title: t('tabs.requests'),
+          tabBarIcon: ({ color, size }) => (
+            <Heart size={size} color={color} strokeWidth={1.5} />
+          ),
+          tabBarBadge: (pendingRequests + pendingLikes) > 0 ? (pendingRequests + pendingLikes) : undefined,
+          tabBarBadgeStyle: { backgroundColor: Colors.accent, color: '#fff', fontSize: 11 },
+        }}
+      />
+      <Tabs.Screen
+        name="chats"
+        options={{
+          title: t('tabs.chats'),
+          tabBarIcon: ({ color, size }) => (
+            <MessageCircle size={size} color={color} strokeWidth={1.5} />
+          ),
+          tabBarBadge: unreadMessages > 0 ? unreadMessages : undefined,
+          tabBarBadgeStyle: { backgroundColor: Colors.accent, color: '#fff', fontSize: 11 },
+        }}
+      />
+      <Tabs.Screen
+        name="profile"
+        options={{
+          title: t('tabs.profile'),
+          tabBarIcon: ({ color, size }) => (
+            <User size={size} color={color} strokeWidth={1.5} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="settings"
+        options={{
+          title: t('profile.settings'),
+          tabBarIcon: ({ color, size }) => (
+            <Settings size={size} color={color} strokeWidth={1.5} />
           ),
         }}
       />
     </Tabs>
+  );
+}
+
+export default function TabLayout() {
+  return (
+    <UnreadProvider>
+      <TabLayoutInner />
+    </UnreadProvider>
   );
 }

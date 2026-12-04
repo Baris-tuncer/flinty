@@ -1,0 +1,593 @@
+import React, { useState, useEffect } from 'react';
+import {
+  View,
+  Text,
+  ScrollView,
+  StyleSheet,
+  TouchableOpacity,
+  Alert,
+  Modal,
+  Switch,
+  Linking,
+  Platform,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useRouter } from 'expo-router';
+import { useTranslation } from 'react-i18next';
+import * as Notifications from 'expo-notifications';
+import i18n from '../../src/i18n';
+import {
+  ChevronRight,
+  Globe,
+  Crown,
+  Trash2,
+  LogOut,
+  FileText,
+  Bell,
+  Shield,
+  MessageCircle,
+  Gift,
+  Copy,
+  Share2,
+} from 'lucide-react-native';
+import {
+  Colors,
+  FontSize,
+  FontWeight,
+  BorderRadius,
+  Spacing,
+} from '../../src/constants/theme';
+import { supabase } from '../../src/lib/supabase';
+import { useAuth } from '../../src/contexts/AuthContext';
+import { useSubscription } from '../../src/hooks/useSubscription';
+import { useReferral } from '../../src/hooks/useReferral';
+import { Button } from '../../src/components/Button';
+
+const LANGUAGES = [
+  { code: 'en', name: 'English' },
+  { code: 'tr', name: 'Turkce' },
+  { code: 'de', name: 'Deutsch' },
+  { code: 'fr', name: 'Francais' },
+  { code: 'es', name: 'Espanol' },
+];
+
+const SettingsRow = ({
+  icon,
+  label,
+  value,
+  onPress,
+  destructive,
+}: {
+  icon: React.ReactNode;
+  label: string;
+  value?: string;
+  onPress: () => void;
+  destructive?: boolean;
+}) => (
+  <TouchableOpacity style={styles.settingsRow} onPress={onPress}>
+    <View style={styles.settingsRowLeft}>
+      {icon}
+      <Text
+        style={[
+          styles.settingsRowLabel,
+          destructive && { color: Colors.destructive },
+        ]}
+      >
+        {label}
+      </Text>
+    </View>
+    <View style={styles.settingsRowRight}>
+      {value && <Text style={styles.settingsRowValue}>{value}</Text>}
+      <ChevronRight
+        size={16}
+        color={Colors.textTertiary}
+        strokeWidth={1.5}
+      />
+    </View>
+  </TouchableOpacity>
+);
+
+export default function SettingsScreen() {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const { user, profile, signOut, refreshProfile } = useAuth();
+  const { packages, isPremium, purchasePackage, restorePurchases, loading: subLoading } =
+    useSubscription();
+  const { referralCode, stats, shareReferralCode } = useReferral();
+  const [showLanguagePicker, setShowLanguagePicker] = useState(false);
+  const [showPremium, setShowPremium] = useState(false);
+  const [showReferral, setShowReferral] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [notificationsEnabled, setNotificationsEnabled] = useState(false);
+
+  useEffect(() => {
+    checkNotificationStatus();
+  }, []);
+
+  const checkNotificationStatus = async () => {
+    const { status } = await Notifications.getPermissionsAsync();
+    setNotificationsEnabled(status === 'granted');
+  };
+
+  const handleToggleNotifications = async () => {
+    if (notificationsEnabled) {
+      Linking.openSettings();
+    } else {
+      const { status } = await Notifications.requestPermissionsAsync();
+      if (status === 'granted') {
+        setNotificationsEnabled(true);
+      } else {
+        Linking.openSettings();
+      }
+    }
+  };
+
+  const handleLanguageChange = async (langCode: string) => {
+    i18n.changeLanguage(langCode);
+    if (user) {
+      await supabase
+        .from('profiles')
+        .update({ interface_language: langCode })
+        .eq('id', user.id);
+      await refreshProfile();
+    }
+    setShowLanguagePicker(false);
+  };
+
+  const handleDeleteAccount = () => {
+    Alert.alert(
+      t('profile.deleteAccount'),
+      t('profile.deleteAccountConfirm'),
+      [
+        { text: t('profile.cancel'), style: 'cancel' },
+        {
+          text: t('profile.deleteAccountButton'),
+          style: 'destructive',
+          onPress: async () => {
+            setDeleting(true);
+            try {
+              const { error } = await supabase.functions.invoke(
+                'delete-account'
+              );
+              if (!error) {
+                await signOut();
+              } else {
+                Alert.alert(t('common.error'));
+              }
+            } catch {
+              Alert.alert(t('common.error'));
+            } finally {
+              setDeleting(false);
+            }
+          },
+        },
+      ]
+    );
+  };
+
+  const handleSignOut = () => {
+    Alert.alert('', t('auth.signOut') + '?', [
+      { text: t('profile.cancel'), style: 'cancel' },
+      {
+        text: t('auth.signOut'),
+        style: 'destructive',
+        onPress: signOut,
+      },
+    ]);
+  };
+
+  if (!profile) return null;
+
+  return (
+    <SafeAreaView style={styles.container}>
+      <View style={styles.header}>
+        <Text style={styles.title}>{t('profile.settings')}</Text>
+      </View>
+
+      <ScrollView style={styles.settingsList}>
+        <SettingsRow
+          icon={<Globe size={20} color={Colors.textSecondary} strokeWidth={1.5} />}
+          label={t('profile.language')}
+          value={LANGUAGES.find((l) => l.code === i18n.language)?.name ?? 'English'}
+          onPress={() => setShowLanguagePicker(true)}
+        />
+        <View style={styles.settingsRow}>
+          <View style={styles.settingsRowLeft}>
+            <Bell size={20} color={Colors.textSecondary} strokeWidth={1.5} />
+            <Text style={styles.settingsRowLabel}>{t('profile.notifications')}</Text>
+          </View>
+          <Switch
+            value={notificationsEnabled}
+            onValueChange={handleToggleNotifications}
+            trackColor={{ false: Colors.border, true: Colors.accent }}
+            thumbColor={Colors.white}
+          />
+        </View>
+        <SettingsRow
+          icon={<Gift size={20} color={Colors.accent} strokeWidth={1.5} />}
+          label={t('referral.title')}
+          onPress={() => setShowReferral(true)}
+        />
+        <SettingsRow
+          icon={<Crown size={20} color={Colors.textSecondary} strokeWidth={1.5} />}
+          label={t('profile.subscription')}
+          value={isPremium ? 'Premium' : 'Free'}
+          onPress={() => setShowPremium(true)}
+        />
+        <SettingsRow
+          icon={<FileText size={20} color={Colors.textSecondary} strokeWidth={1.5} />}
+          label={t('legal.privacyPolicy')}
+          onPress={() => router.push('/legal/privacy-policy' as any)}
+        />
+        <SettingsRow
+          icon={<FileText size={20} color={Colors.textSecondary} strokeWidth={1.5} />}
+          label={t('legal.terms')}
+          onPress={() => router.push('/legal/terms' as any)}
+        />
+        <SettingsRow
+          icon={<MessageCircle size={20} color={Colors.textSecondary} strokeWidth={1.5} />}
+          label={t('profile.reportProblem')}
+          onPress={() => {
+            Linking.openURL('mailto:support@flinty.app?subject=Flinty%20-%20Report%20a%20Problem');
+          }}
+        />
+        {profile.is_admin && (
+          <SettingsRow
+            icon={<Shield size={20} color={Colors.accent} strokeWidth={1.5} />}
+            label={t('profile.adminPanel')}
+            onPress={() => router.push('/admin' as any)}
+          />
+        )}
+        <SettingsRow
+          icon={<LogOut size={20} color={Colors.textSecondary} strokeWidth={1.5} />}
+          label={t('auth.signOut')}
+          onPress={handleSignOut}
+        />
+        <View style={styles.settingsDivider} />
+        <SettingsRow
+          icon={<Trash2 size={20} color={Colors.destructive} strokeWidth={1.5} />}
+          label={t('profile.deleteAccount')}
+          onPress={handleDeleteAccount}
+          destructive
+        />
+      </ScrollView>
+
+      {/* Language Picker Modal */}
+      <Modal visible={showLanguagePicker} transparent animationType="fade">
+        <View style={styles.pickerOverlay}>
+          <View style={styles.pickerModal}>
+            <Text style={styles.pickerTitle}>{t('profile.language')}</Text>
+            {LANGUAGES.map((lang) => (
+              <TouchableOpacity
+                key={lang.code}
+                style={styles.pickerOption}
+                onPress={() => handleLanguageChange(lang.code)}
+              >
+                <Text
+                  style={[
+                    styles.pickerOptionText,
+                    i18n.language === lang.code && styles.pickerOptionActive,
+                  ]}
+                >
+                  {lang.name}
+                </Text>
+              </TouchableOpacity>
+            ))}
+            <TouchableOpacity
+              style={styles.pickerCancel}
+              onPress={() => setShowLanguagePicker(false)}
+            >
+              <Text style={styles.pickerCancelText}>{t('profile.cancel')}</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
+
+      {/* Referral Modal */}
+      <Modal visible={showReferral} animationType="slide" presentationStyle="pageSheet">
+        <SafeAreaView style={styles.premiumContainer}>
+          <View style={styles.premiumHeader}>
+            <Text style={styles.premiumHeaderTitle}>{t('referral.title')}</Text>
+            <TouchableOpacity onPress={() => setShowReferral(false)}>
+              <Text style={styles.doneText}>{t('common.close')}</Text>
+            </TouchableOpacity>
+          </View>
+
+          <View style={styles.referralContent}>
+            <Gift size={48} color={Colors.accent} strokeWidth={1} />
+            <Text style={styles.referralTitle}>{t('referral.title')}</Text>
+            <Text style={styles.referralSubtitle}>{t('referral.subtitle')}</Text>
+
+            <Text style={styles.referralCodeLabel}>{t('referral.yourCode')}</Text>
+            <View style={styles.referralCodeBox}>
+              <Text style={styles.referralCodeText}>{referralCode ?? '...'}</Text>
+            </View>
+
+            <TouchableOpacity style={styles.referralShareButton} onPress={shareReferralCode}>
+              <Share2 size={18} color={Colors.white} strokeWidth={1.5} />
+              <Text style={styles.referralShareButtonText}>{t('referral.share')}</Text>
+            </TouchableOpacity>
+
+            <Text style={styles.referralStats}>
+              {t('referral.stats', {
+                invited: stats.totalInvited,
+                joined: stats.totalCompleted,
+              })}
+            </Text>
+          </View>
+        </SafeAreaView>
+      </Modal>
+
+      {/* Premium Modal */}
+      <Modal visible={showPremium} animationType="slide" presentationStyle="pageSheet">
+        <SafeAreaView style={styles.premiumContainer}>
+          <View style={styles.premiumHeader}>
+            <Text style={styles.premiumHeaderTitle}>Premium</Text>
+            <TouchableOpacity onPress={() => setShowPremium(false)}>
+              <Text style={styles.doneText}>{t('common.close')}</Text>
+            </TouchableOpacity>
+          </View>
+
+          <View style={styles.premiumContent}>
+            <Crown size={48} color={Colors.warning} strokeWidth={1} />
+            <Text style={styles.premiumTitle}>{t('profile.upgradeToPremium')}</Text>
+            <Text style={styles.premiumDesc}>{t('profile.premiumFeatures')}</Text>
+
+            <View style={styles.premiumPackages}>
+              {packages.map((pkg) => (
+                <TouchableOpacity
+                  key={pkg.identifier}
+                  style={styles.premiumPackage}
+                  onPress={() => purchasePackage(pkg)}
+                >
+                  <Text style={styles.premiumPackageTitle}>{pkg.product.title}</Text>
+                  <Text style={styles.premiumPackagePrice}>{pkg.product.priceString}</Text>
+                </TouchableOpacity>
+              ))}
+
+              {packages.length === 0 && (
+                <Text style={styles.premiumNoPackages}>
+                  Subscription packages will be available after configuring RevenueCat.
+                </Text>
+              )}
+            </View>
+
+            <Button
+              title={t('profile.restorePurchases')}
+              onPress={restorePurchases}
+              variant="ghost"
+              loading={subLoading}
+            />
+          </View>
+        </SafeAreaView>
+      </Modal>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: Colors.background,
+  },
+  header: {
+    paddingHorizontal: Spacing.lg,
+    paddingTop: Spacing.md,
+    paddingBottom: Spacing.md,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.border,
+  },
+  title: {
+    fontSize: FontSize.xxl,
+    fontWeight: FontWeight.bold,
+    color: Colors.textPrimary,
+  },
+  settingsList: {
+    flex: 1,
+    paddingTop: Spacing.md,
+  },
+  settingsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: Spacing.lg,
+    paddingHorizontal: Spacing.lg,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.border,
+  },
+  settingsRowLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.md,
+  },
+  settingsRowLabel: {
+    fontSize: FontSize.md,
+    color: Colors.textPrimary,
+  },
+  settingsRowRight: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.sm,
+  },
+  settingsRowValue: {
+    fontSize: FontSize.md,
+    color: Colors.textTertiary,
+  },
+  settingsDivider: {
+    height: Spacing.xxxl,
+  },
+  doneText: {
+    fontSize: FontSize.md,
+    color: Colors.accent,
+    fontWeight: FontWeight.semibold,
+  },
+  // Language Picker
+  pickerOverlay: {
+    flex: 1,
+    backgroundColor: Colors.overlay,
+    justifyContent: 'flex-end',
+  },
+  pickerModal: {
+    backgroundColor: Colors.background,
+    borderTopLeftRadius: BorderRadius.xl,
+    borderTopRightRadius: BorderRadius.xl,
+    padding: Spacing.xl,
+    paddingBottom: Spacing.section,
+  },
+  pickerTitle: {
+    fontSize: FontSize.lg,
+    fontWeight: FontWeight.bold,
+    color: Colors.textPrimary,
+    marginBottom: Spacing.lg,
+  },
+  pickerOption: {
+    paddingVertical: Spacing.md,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.border,
+  },
+  pickerOptionText: {
+    fontSize: FontSize.md,
+    color: Colors.textPrimary,
+  },
+  pickerOptionActive: {
+    color: Colors.accent,
+    fontWeight: FontWeight.semibold,
+  },
+  pickerCancel: {
+    marginTop: Spacing.lg,
+    alignItems: 'center',
+  },
+  pickerCancelText: {
+    fontSize: FontSize.md,
+    color: Colors.textSecondary,
+  },
+  // Premium Modal
+  premiumContainer: {
+    flex: 1,
+    backgroundColor: Colors.background,
+  },
+  premiumHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: Spacing.lg,
+    paddingVertical: Spacing.lg,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.border,
+  },
+  premiumHeaderTitle: {
+    fontSize: FontSize.xl,
+    fontWeight: FontWeight.bold,
+    color: Colors.textPrimary,
+  },
+  premiumContent: {
+    flex: 1,
+    alignItems: 'center',
+    padding: Spacing.xxxl,
+    paddingTop: Spacing.section,
+  },
+  premiumTitle: {
+    fontSize: FontSize.xxl,
+    fontWeight: FontWeight.bold,
+    color: Colors.textPrimary,
+    marginTop: Spacing.xl,
+    marginBottom: Spacing.sm,
+  },
+  premiumDesc: {
+    fontSize: FontSize.md,
+    color: Colors.textSecondary,
+    textAlign: 'center',
+    lineHeight: 22,
+    marginBottom: Spacing.xxxl,
+  },
+  premiumPackages: {
+    width: '100%',
+    gap: Spacing.md,
+    marginBottom: Spacing.xxl,
+  },
+  premiumPackage: {
+    padding: Spacing.lg,
+    borderRadius: BorderRadius.lg,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  premiumPackageTitle: {
+    fontSize: FontSize.md,
+    fontWeight: FontWeight.semibold,
+    color: Colors.textPrimary,
+  },
+  premiumPackagePrice: {
+    fontSize: FontSize.md,
+    fontWeight: FontWeight.bold,
+    color: Colors.accent,
+  },
+  premiumNoPackages: {
+    fontSize: FontSize.sm,
+    color: Colors.textTertiary,
+    textAlign: 'center',
+    lineHeight: 20,
+  },
+  // Referral Modal
+  referralContent: {
+    flex: 1,
+    alignItems: 'center',
+    padding: Spacing.xxxl,
+    paddingTop: Spacing.section,
+  },
+  referralTitle: {
+    fontSize: FontSize.xxl,
+    fontWeight: FontWeight.bold,
+    color: Colors.textPrimary,
+    marginTop: Spacing.xl,
+    marginBottom: Spacing.sm,
+  },
+  referralSubtitle: {
+    fontSize: FontSize.md,
+    color: Colors.textSecondary,
+    textAlign: 'center',
+    lineHeight: 22,
+    marginBottom: Spacing.xxxl,
+  },
+  referralCodeLabel: {
+    fontSize: FontSize.sm,
+    color: Colors.textSecondary,
+    marginBottom: Spacing.sm,
+  },
+  referralCodeBox: {
+    backgroundColor: Colors.surface,
+    borderRadius: BorderRadius.lg,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    paddingHorizontal: Spacing.xxxl,
+    paddingVertical: Spacing.lg,
+    marginBottom: Spacing.xl,
+  },
+  referralCodeText: {
+    fontSize: FontSize.title,
+    fontWeight: FontWeight.bold,
+    color: Colors.textPrimary,
+    letterSpacing: 3,
+  },
+  referralShareButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.sm,
+    backgroundColor: Colors.accent,
+    borderRadius: BorderRadius.lg,
+    paddingHorizontal: Spacing.xxxl,
+    paddingVertical: Spacing.md,
+    marginBottom: Spacing.xxl,
+  },
+  referralShareButtonText: {
+    fontSize: FontSize.md,
+    fontWeight: FontWeight.semibold,
+    color: Colors.white,
+  },
+  referralStats: {
+    fontSize: FontSize.md,
+    color: Colors.textSecondary,
+  },
+});
