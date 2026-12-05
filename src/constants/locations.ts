@@ -253,6 +253,16 @@ export const TARGET_COUNTRIES: Country[] = [
     ],
   },
   {
+    code: 'AT',
+    name: 'Austria',
+    cities: [
+      { id: 'vienna', name: 'Vienna', countryCode: 'AT' },
+      { id: 'salzburg', name: 'Salzburg', countryCode: 'AT' },
+      { id: 'graz', name: 'Graz', countryCode: 'AT' },
+      { id: 'innsbruck', name: 'Innsbruck', countryCode: 'AT' },
+    ],
+  },
+  {
     code: 'BA',
     name: 'Bosnia and Herzegovina',
     cities: [
