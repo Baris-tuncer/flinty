@@ -253,6 +253,15 @@ export const TARGET_COUNTRIES: Country[] = [
     ],
   },
   {
+    code: 'BE',
+    name: 'Belgium',
+    cities: [
+      { id: 'brussels', name: 'Brussels', countryCode: 'BE' },
+      { id: 'antwerp', name: 'Antwerp', countryCode: 'BE' },
+      { id: 'ghent', name: 'Ghent', countryCode: 'BE' },
+    ],
+  },
+  {
     code: 'AT',
     name: 'Austria',
     cities: [
