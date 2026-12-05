@@ -63,6 +63,7 @@
     "noProfiles": "Aucun profil trouve",
     "switchLocation": "Changer de lieu",
     "allCountries": "Tous les pays",
+    "allCities": "Toutes les villes",
     "selectCity": "Choisir une ville",
     "age": "{{age}} ans",
     "filters": "Filtres",

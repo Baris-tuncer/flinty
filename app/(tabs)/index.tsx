@@ -131,8 +131,11 @@ export default function DiscoverScreen() {
       .from('profiles')
       .select('*')
       .eq('is_active', true)
-      .eq('is_onboarded', true)
-      .eq('current_country_code', searchCountry);
+      .eq('is_onboarded', true);
+
+    if (searchCountry) {
+      query = query.eq('current_country_code', searchCountry);
+    }
 
     if (searchCity) {
       query = query.eq('current_city_id', searchCity);
@@ -227,7 +230,7 @@ export default function DiscoverScreen() {
     }
   };
 
-  const countryName = getCountryByCode(searchCountry)?.name ?? searchCountry;
+  const countryName = searchCountry ? (getCountryByCode(searchCountry)?.name ?? searchCountry) : t('discover.allCountries');
 
   const handleLike = async (profile: Profile) => {
     if (!user || !myProfile || likedIds.has(profile.id)) return;

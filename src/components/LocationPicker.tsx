@@ -36,8 +36,20 @@ export function LocationPicker({
   const { t } = useTranslation();
   const [selectedCountry, setSelectedCountry] = useState<Country | null>(null);
 
+  const handleAllCountries = () => {
+    onSelect('', '', '');
+    setSelectedCountry(null);
+    onClose();
+  };
+
   const handleCountrySelect = (country: Country) => {
     setSelectedCountry(country);
+  };
+
+  const handleAllCities = (country: Country) => {
+    onSelect(country.code, '', country.name);
+    setSelectedCountry(null);
+    onClose();
   };
 
   const handleCitySelect = (city: City) => {
@@ -71,38 +83,60 @@ export function LocationPicker({
           showsVerticalScrollIndicator={false}
         >
           {!selectedCountry ? (
-            TARGET_COUNTRIES.map((country) => (
+            <>
               <TouchableOpacity
-                key={country.code}
                 style={styles.row}
-                onPress={() => handleCountrySelect(country)}
+                onPress={handleAllCountries}
               >
-                <Text style={styles.rowText}>{country.name}</Text>
-                <View style={styles.rowRight}>
-                  {selectedCountryCode === country.code && (
-                    <Check size={18} color={Colors.accent} strokeWidth={2} />
-                  )}
-                  <ChevronRight
-                    size={18}
-                    color={Colors.textTertiary}
-                    strokeWidth={1.5}
-                  />
-                </View>
-              </TouchableOpacity>
-            ))
-          ) : (
-            selectedCountry.cities.map((city) => (
-              <TouchableOpacity
-                key={city.id}
-                style={styles.row}
-                onPress={() => handleCitySelect(city)}
-              >
-                <Text style={styles.rowText}>{city.name}</Text>
-                {selectedCityId === city.id && (
+                <Text style={[styles.rowText, styles.allText]}>{t('discover.allCountries')}</Text>
+                {!selectedCountryCode && (
                   <Check size={18} color={Colors.accent} strokeWidth={2} />
                 )}
               </TouchableOpacity>
-            ))
+              {TARGET_COUNTRIES.map((country) => (
+                <TouchableOpacity
+                  key={country.code}
+                  style={styles.row}
+                  onPress={() => handleCountrySelect(country)}
+                >
+                  <Text style={styles.rowText}>{country.name}</Text>
+                  <View style={styles.rowRight}>
+                    {selectedCountryCode === country.code && (
+                      <Check size={18} color={Colors.accent} strokeWidth={2} />
+                    )}
+                    <ChevronRight
+                      size={18}
+                      color={Colors.textTertiary}
+                      strokeWidth={1.5}
+                    />
+                  </View>
+                </TouchableOpacity>
+              ))}
+            </>
+          ) : (
+            <>
+              <TouchableOpacity
+                style={styles.row}
+                onPress={() => handleAllCities(selectedCountry)}
+              >
+                <Text style={[styles.rowText, styles.allText]}>{t('discover.allCities')}</Text>
+                {selectedCountryCode === selectedCountry.code && !selectedCityId && (
+                  <Check size={18} color={Colors.accent} strokeWidth={2} />
+                )}
+              </TouchableOpacity>
+              {selectedCountry.cities.map((city) => (
+                <TouchableOpacity
+                  key={city.id}
+                  style={styles.row}
+                  onPress={() => handleCitySelect(city)}
+                >
+                  <Text style={styles.rowText}>{city.name}</Text>
+                  {selectedCityId === city.id && (
+                    <Check size={18} color={Colors.accent} strokeWidth={2} />
+                  )}
+                </TouchableOpacity>
+              ))}
+            </>
           )}
         </ScrollView>
       </View>
@@ -152,5 +186,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.sm,
+  },
+  allText: {
+    fontWeight: FontWeight.semibold,
+    color: Colors.accent,
   },
 });
