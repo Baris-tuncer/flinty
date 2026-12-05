@@ -120,7 +120,7 @@ export function ProfileCard({ profile, onPress, onLike, isLiked }: ProfileCardPr
         </Text>
         <View style={styles.locationRow}>
           <MapPin size={14} color="rgba(255,255,255,0.85)" strokeWidth={1.5} />
-          <Text style={styles.location}>{profile.city_name}</Text>
+          <Text style={styles.location}>{profile.current_city_name}</Text>
         </View>
         {bio ? (
           <Text style={styles.bio} numberOfLines={2}>

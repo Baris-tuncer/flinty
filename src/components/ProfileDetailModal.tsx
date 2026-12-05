@@ -187,7 +187,7 @@ export function ProfileDetailModal({
             <View style={styles.locationRow}>
               <MapPin size={16} color={Colors.textSecondary} strokeWidth={1.5} />
               <Text style={styles.locationText}>
-                {profile.city_name}, {profile.country_code}
+                {profile.current_city_name}, {profile.current_country_code}
               </Text>
             </View>
           </View>

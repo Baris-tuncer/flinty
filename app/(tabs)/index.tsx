@@ -39,7 +39,6 @@ export default function DiscoverScreen() {
 
   const [profiles, setProfiles] = useState<Profile[]>([]);
   const [countryProfiles, setCountryProfiles] = useState<Profile[]>([]);
-  const [otherProfiles, setOtherProfiles] = useState<Profile[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [selectedProfile, setSelectedProfile] = useState<Profile | null>(null);
@@ -133,10 +132,10 @@ export default function DiscoverScreen() {
       .select('*')
       .eq('is_active', true)
       .eq('is_onboarded', true)
-      .eq('country_code', searchCountry);
+      .eq('current_country_code', searchCountry);
 
     if (searchCity) {
-      query = query.eq('city_id', searchCity);
+      query = query.eq('current_city_id', searchCity);
     }
 
     if (excludeIds.length > 0) {
@@ -158,8 +157,8 @@ export default function DiscoverScreen() {
         .select('*')
         .eq('is_active', true)
         .eq('is_onboarded', true)
-        .eq('country_code', searchCountry)
-        .neq('city_id', searchCity)
+        .eq('current_country_code', searchCountry)
+        .neq('current_city_id', searchCity)
         .not('id', 'in', `(${excludeIds.join(',')})`);
       countryQuery = applyFiltersToQuery(countryQuery);
       const { data: countryData } = await countryQuery
@@ -170,23 +169,6 @@ export default function DiscoverScreen() {
       setCountryProfiles([]);
     }
 
-    // If still few, fetch other regions
-    if (cityResults.length < MIN_PROFILES_THRESHOLD) {
-      let otherQuery = supabase
-        .from('profiles')
-        .select('*')
-        .eq('is_active', true)
-        .eq('is_onboarded', true)
-        .neq('country_code', searchCountry)
-        .not('id', 'in', `(${excludeIds.join(',')})`);
-      otherQuery = applyFiltersToQuery(otherQuery);
-      const { data: otherData } = await otherQuery
-        .order('created_at', { ascending: false })
-        .limit(50);
-      setOtherProfiles((otherData ?? []) as Profile[]);
-    } else {
-      setOtherProfiles([]);
-    }
   }, [user, searchCountry, searchCity, applyFiltersToQuery]);
 
   useEffect(() => {
@@ -377,12 +359,6 @@ export default function DiscoverScreen() {
                 </>
               )}
 
-              {otherProfiles.length > 0 && (
-                <>
-                  {renderSectionHeader(t('discover.otherRegions'))}
-                  {renderCards(otherProfiles)}
-                </>
-              )}
             </View>
           )}
           contentContainerStyle={styles.listContent}
