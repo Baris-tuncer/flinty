@@ -65,6 +65,7 @@ export const TARGET_COUNTRIES: Country[] = [
       { id: 'frankfurt', name: 'Frankfurt', countryCode: 'DE' },
       { id: 'cologne', name: 'Cologne', countryCode: 'DE' },
       { id: 'dusseldorf', name: 'Dusseldorf', countryCode: 'DE' },
+      { id: 'stuttgart', name: 'Stuttgart', countryCode: 'DE' },
     ],
   },
   {
@@ -204,6 +205,70 @@ export const TARGET_COUNTRIES: Country[] = [
       { id: 'novosibirsk', name: 'Novosibirsk', countryCode: 'RU' },
       { id: 'yekaterinburg', name: 'Yekaterinburg', countryCode: 'RU' },
       { id: 'kazan', name: 'Kazan', countryCode: 'RU' },
+    ],
+  },
+  {
+    code: 'DK',
+    name: 'Denmark',
+    cities: [
+      { id: 'copenhagen', name: 'Copenhagen', countryCode: 'DK' },
+      { id: 'aarhus', name: 'Aarhus', countryCode: 'DK' },
+      { id: 'odense', name: 'Odense', countryCode: 'DK' },
+    ],
+  },
+  {
+    code: 'SE',
+    name: 'Sweden',
+    cities: [
+      { id: 'stockholm', name: 'Stockholm', countryCode: 'SE' },
+      { id: 'gothenburg', name: 'Gothenburg', countryCode: 'SE' },
+      { id: 'malmo', name: 'Malmö', countryCode: 'SE' },
+    ],
+  },
+  {
+    code: 'NO',
+    name: 'Norway',
+    cities: [
+      { id: 'oslo', name: 'Oslo', countryCode: 'NO' },
+      { id: 'bergen', name: 'Bergen', countryCode: 'NO' },
+      { id: 'trondheim', name: 'Trondheim', countryCode: 'NO' },
+    ],
+  },
+  {
+    code: 'AE',
+    name: 'United Arab Emirates',
+    cities: [
+      { id: 'dubai', name: 'Dubai', countryCode: 'AE' },
+      { id: 'abu-dhabi', name: 'Abu Dhabi', countryCode: 'AE' },
+      { id: 'sharjah', name: 'Sharjah', countryCode: 'AE' },
+    ],
+  },
+  {
+    code: 'RS',
+    name: 'Serbia',
+    cities: [
+      { id: 'belgrade', name: 'Belgrade', countryCode: 'RS' },
+      { id: 'novi-sad', name: 'Novi Sad', countryCode: 'RS' },
+      { id: 'nis', name: 'Niš', countryCode: 'RS' },
+    ],
+  },
+  {
+    code: 'BA',
+    name: 'Bosnia and Herzegovina',
+    cities: [
+      { id: 'sarajevo', name: 'Sarajevo', countryCode: 'BA' },
+      { id: 'banja-luka', name: 'Banja Luka', countryCode: 'BA' },
+      { id: 'mostar', name: 'Mostar', countryCode: 'BA' },
+    ],
+  },
+  {
+    code: 'UA',
+    name: 'Ukraine',
+    cities: [
+      { id: 'kyiv', name: 'Kyiv', countryCode: 'UA' },
+      { id: 'lviv', name: 'Lviv', countryCode: 'UA' },
+      { id: 'odesa', name: 'Odesa', countryCode: 'UA' },
+      { id: 'kharkiv', name: 'Kharkiv', countryCode: 'UA' },
     ],
   },
 ];
