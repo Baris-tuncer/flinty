@@ -16,7 +16,22 @@
     "otpSent": "Wir haben einen Bestaetigungscode an Ihre E-Mail gesendet",
     "otpPlaceholder": "Bestaetigungscode eingeben",
     "verify": "Bestaetigen",
-    "signOut": "Abmelden"
+    "signOut": "Abmelden",
+    "password": "Passwort",
+    "passwordPlaceholder": "Passwort eingeben",
+    "forgotPassword": "Passwort vergessen?",
+    "forgotPasswordInfo": "Geben Sie Ihre E-Mail ein, um einen Bestätigungscode zu erhalten",
+    "sendResetCode": "Code senden",
+    "backToLogin": "Zurück zur Anmeldung",
+    "newPassword": "Neues Passwort",
+    "newPasswordPlaceholder": "Neues Passwort eingeben",
+    "confirmPassword": "Passwort bestätigen",
+    "confirmPasswordPlaceholder": "Neues Passwort erneut eingeben",
+    "resetPassword": "Passwort zurücksetzen",
+    "passwordMismatch": "Passwörter stimmen nicht überein",
+    "passwordTooShort": "Passwort muss mindestens 6 Zeichen lang sein",
+    "passwordResetSuccess": "Passwort erfolgreich zurückgesetzt!",
+    "rememberMe": "Angemeldet bleiben"
   },
   "onboarding": {
     "title": "Profil erstellen",
@@ -162,6 +177,11 @@
     "premiumFeatures": "Unbegrenzte Anfragen, Prioritaet und mehr",
     "restorePurchases": "Kaeufe wiederherstellen",
     "notifications": "Benachrichtigungen",
+    "changePassword": "Passwort ändern",
+    "changePasswordInfo": "Wir senden einen Bestätigungscode an {{email}}",
+    "sendVerificationCode": "Bestätigungscode senden",
+    "changePasswordButton": "Passwort ändern",
+    "passwordChanged": "Passwort erfolgreich geändert!",
     "adminPanel": "Admin-Bereich",
     "reportProblem": "Problem melden",
     "viewedToday": "Heute {{count}} Mal angesehen"
@@ -230,7 +250,8 @@
     "done": "Fertig",
     "close": "Schliessen",
     "back": "Zurueck",
-    "next": "Weiter"
+    "next": "Weiter",
+    "success": "Erfolg"
   },
   "premium": {
     "like_limitTitle": "Tagliches Like-Limit erreicht",

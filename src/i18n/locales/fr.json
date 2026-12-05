@@ -16,7 +16,22 @@
     "otpSent": "Un code de verification a ete envoye a votre email",
     "otpPlaceholder": "Entrez le code de verification",
     "verify": "Verifier",
-    "signOut": "Se deconnecter"
+    "signOut": "Se deconnecter",
+    "password": "Mot de passe",
+    "passwordPlaceholder": "Entrez votre mot de passe",
+    "forgotPassword": "Mot de passe oublié ?",
+    "forgotPasswordInfo": "Entrez votre email pour recevoir un code de vérification",
+    "sendResetCode": "Envoyer le code",
+    "backToLogin": "Retour à la connexion",
+    "newPassword": "Nouveau mot de passe",
+    "newPasswordPlaceholder": "Entrez le nouveau mot de passe",
+    "confirmPassword": "Confirmer le mot de passe",
+    "confirmPasswordPlaceholder": "Entrez à nouveau le mot de passe",
+    "resetPassword": "Réinitialiser le mot de passe",
+    "passwordMismatch": "Les mots de passe ne correspondent pas",
+    "passwordTooShort": "Le mot de passe doit contenir au moins 6 caractères",
+    "passwordResetSuccess": "Mot de passe réinitialisé avec succès !",
+    "rememberMe": "Se souvenir de moi"
   },
   "onboarding": {
     "title": "Creer votre profil",
@@ -162,6 +177,11 @@
     "premiumFeatures": "Demandes illimitees, placement prioritaire et plus",
     "restorePurchases": "Restaurer les achats",
     "notifications": "Notifications",
+    "changePassword": "Changer le mot de passe",
+    "changePasswordInfo": "Nous enverrons un code de vérification à {{email}}",
+    "sendVerificationCode": "Envoyer le code",
+    "changePasswordButton": "Changer le mot de passe",
+    "passwordChanged": "Mot de passe changé avec succès !",
     "adminPanel": "Panneau d'administration",
     "reportProblem": "Signaler un probleme",
     "viewedToday": "Vu {{count}} fois aujourd'hui"
@@ -230,7 +250,8 @@
     "done": "Termine",
     "close": "Fermer",
     "back": "Retour",
-    "next": "Suivant"
+    "next": "Suivant",
+    "success": "Succès"
   },
   "premium": {
     "like_limitTitle": "Limite quotidienne de likes atteinte",

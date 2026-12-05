@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { Session, User } from '@supabase/supabase-js';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { supabase } from '../lib/supabase';
 import { Profile } from '../types/database';
 
@@ -49,14 +50,28 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session: s } }) => {
+    const initSession = async () => {
+      const { data: { session: s } } = await supabase.auth.getSession();
+
+      // Check remember me flag — if explicitly 'false', sign out
+      if (s) {
+        const rememberMe = await AsyncStorage.getItem('@flinty_remember_me');
+        if (rememberMe === 'false') {
+          await supabase.auth.signOut();
+          setSession(null);
+          setLoading(false);
+          return;
+        }
+      }
+
       setSession(s);
       if (s?.user?.id) {
-        fetchProfile(s.user.id).finally(() => setLoading(false));
-      } else {
-        setLoading(false);
+        await fetchProfile(s.user.id);
       }
-    });
+      setLoading(false);
+    };
+
+    initSession();
 
     const {
       data: { subscription },
@@ -73,6 +88,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const signOut = async () => {
+    await AsyncStorage.removeItem('@flinty_remember_me');
     await supabase.auth.signOut();
     setProfile(null);
   };

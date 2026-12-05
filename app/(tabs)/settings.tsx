@@ -29,6 +29,7 @@ import {
   Gift,
   Copy,
   Share2,
+  Lock,
 } from 'lucide-react-native';
 import {
   Colors,
@@ -42,6 +43,7 @@ import { useAuth } from '../../src/contexts/AuthContext';
 import { useSubscription } from '../../src/hooks/useSubscription';
 import { useReferral } from '../../src/hooks/useReferral';
 import { Button } from '../../src/components/Button';
+import { Input } from '../../src/components/Input';
 
 const LANGUAGES = [
   { code: 'en', name: 'English' },
@@ -99,6 +101,12 @@ export default function SettingsScreen() {
   const [showReferral, setShowReferral] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [notificationsEnabled, setNotificationsEnabled] = useState(false);
+  const [showChangePassword, setShowChangePassword] = useState(false);
+  const [changePasswordStep, setChangePasswordStep] = useState<1 | 2>(1);
+  const [cpOtp, setCpOtp] = useState('');
+  const [cpNewPassword, setCpNewPassword] = useState('');
+  const [cpConfirmPassword, setCpConfirmPassword] = useState('');
+  const [cpLoading, setCpLoading] = useState(false);
 
   useEffect(() => {
     checkNotificationStatus();
@@ -165,6 +173,77 @@ export default function SettingsScreen() {
     );
   };
 
+  const handleChangePasswordOpen = () => {
+    setChangePasswordStep(1);
+    setCpOtp('');
+    setCpNewPassword('');
+    setCpConfirmPassword('');
+    setShowChangePassword(true);
+  };
+
+  const handleSendChangePasswordCode = async () => {
+    if (!user?.email) return;
+    setCpLoading(true);
+    try {
+      const { error } = await supabase.auth.signInWithOtp({
+        email: user.email,
+      });
+      if (error) {
+        Alert.alert(t('common.error'), error.message);
+      } else {
+        setChangePasswordStep(2);
+      }
+    } catch {
+      Alert.alert(t('common.error'));
+    } finally {
+      setCpLoading(false);
+    }
+  };
+
+  const handleChangePassword = async () => {
+    if (!cpOtp.trim() || !cpNewPassword || !cpConfirmPassword) return;
+    if (!user?.email) return;
+
+    if (cpNewPassword !== cpConfirmPassword) {
+      Alert.alert(t('common.error'), t('auth.passwordMismatch'));
+      return;
+    }
+    if (cpNewPassword.length < 6) {
+      Alert.alert(t('common.error'), t('auth.passwordTooShort'));
+      return;
+    }
+
+    setCpLoading(true);
+    try {
+      const { error: otpError } = await supabase.auth.verifyOtp({
+        email: user.email,
+        token: cpOtp.trim(),
+        type: 'email',
+      });
+      if (otpError) {
+        Alert.alert(t('common.error'), otpError.message);
+        setCpLoading(false);
+        return;
+      }
+
+      const { error: updateError } = await supabase.auth.updateUser({
+        password: cpNewPassword,
+      });
+      if (updateError) {
+        Alert.alert(t('common.error'), updateError.message);
+        setCpLoading(false);
+        return;
+      }
+
+      Alert.alert(t('common.success'), t('profile.passwordChanged'));
+      setShowChangePassword(false);
+    } catch {
+      Alert.alert(t('common.error'));
+    } finally {
+      setCpLoading(false);
+    }
+  };
+
   const handleSignOut = () => {
     Alert.alert('', t('auth.signOut') + '?', [
       { text: t('profile.cancel'), style: 'cancel' },
@@ -203,6 +282,11 @@ export default function SettingsScreen() {
             thumbColor={Colors.white}
           />
         </View>
+        <SettingsRow
+          icon={<Lock size={20} color={Colors.textSecondary} strokeWidth={1.5} />}
+          label={t('profile.changePassword')}
+          onPress={handleChangePasswordOpen}
+        />
         <SettingsRow
           icon={<Gift size={20} color={Colors.accent} strokeWidth={1.5} />}
           label={t('referral.title')}
@@ -314,6 +398,72 @@ export default function SettingsScreen() {
                 joined: stats.totalCompleted,
               })}
             </Text>
+          </View>
+        </SafeAreaView>
+      </Modal>
+
+      {/* Change Password Modal */}
+      <Modal visible={showChangePassword} animationType="slide" presentationStyle="pageSheet">
+        <SafeAreaView style={styles.premiumContainer}>
+          <View style={styles.premiumHeader}>
+            <Text style={styles.premiumHeaderTitle}>{t('profile.changePassword')}</Text>
+            <TouchableOpacity onPress={() => setShowChangePassword(false)}>
+              <Text style={styles.doneText}>{t('common.close')}</Text>
+            </TouchableOpacity>
+          </View>
+
+          <View style={styles.changePasswordContent}>
+            {changePasswordStep === 1 && (
+              <>
+                <Lock size={48} color={Colors.accent} strokeWidth={1} />
+                <Text style={styles.changePasswordTitle}>{t('profile.changePassword')}</Text>
+                <Text style={styles.changePasswordDesc}>
+                  {t('profile.changePasswordInfo', { email: user?.email })}
+                </Text>
+                <Button
+                  title={t('profile.sendVerificationCode')}
+                  onPress={handleSendChangePasswordCode}
+                  loading={cpLoading}
+                  fullWidth
+                  size="lg"
+                />
+              </>
+            )}
+
+            {changePasswordStep === 2 && (
+              <>
+                <Text style={styles.changePasswordDesc}>{t('auth.otpSent')}</Text>
+                <Input
+                  label=""
+                  placeholder={t('auth.otpPlaceholder')}
+                  value={cpOtp}
+                  onChangeText={setCpOtp}
+                  keyboardType="number-pad"
+                  maxLength={6}
+                />
+                <Input
+                  label={t('auth.newPassword')}
+                  placeholder={t('auth.newPasswordPlaceholder')}
+                  value={cpNewPassword}
+                  onChangeText={setCpNewPassword}
+                  secureTextEntry
+                />
+                <Input
+                  label={t('auth.confirmPassword')}
+                  placeholder={t('auth.confirmPasswordPlaceholder')}
+                  value={cpConfirmPassword}
+                  onChangeText={setCpConfirmPassword}
+                  secureTextEntry
+                />
+                <Button
+                  title={t('profile.changePasswordButton')}
+                  onPress={handleChangePassword}
+                  loading={cpLoading}
+                  fullWidth
+                  size="lg"
+                />
+              </>
+            )}
           </View>
         </SafeAreaView>
       </Modal>
@@ -589,5 +739,27 @@ const styles = StyleSheet.create({
   referralStats: {
     fontSize: FontSize.md,
     color: Colors.textSecondary,
+  },
+  // Change Password Modal
+  changePasswordContent: {
+    flex: 1,
+    alignItems: 'center',
+    padding: Spacing.xxxl,
+    paddingTop: Spacing.section,
+  },
+  changePasswordTitle: {
+    fontSize: FontSize.xxl,
+    fontWeight: FontWeight.bold,
+    color: Colors.textPrimary,
+    marginTop: Spacing.xl,
+    marginBottom: Spacing.sm,
+  },
+  changePasswordDesc: {
+    fontSize: FontSize.md,
+    color: Colors.textSecondary,
+    textAlign: 'center',
+    lineHeight: 22,
+    marginBottom: Spacing.xxxl,
+    width: '100%',
   },
 });

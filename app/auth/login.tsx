@@ -16,7 +16,8 @@ import { useTranslation } from 'react-i18next';
 import { useFonts, Pacifico_400Regular } from '@expo-google-fonts/pacifico';
 import * as AppleAuthentication from 'expo-apple-authentication';
 import { Ionicons } from '@expo/vector-icons';
-import { Mail } from 'lucide-react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Mail, Square, CheckSquare } from 'lucide-react-native';
 import {
   Colors,
   FontSize,
@@ -119,15 +120,24 @@ function AnimatedFlintyLogo() {
   );
 }
 
+type Mode = 'initial' | 'email' | 'otp' | 'forgotPassword' | 'forgotOtp';
+
 export default function LoginScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const [fontsLoaded] = useFonts({ Pacifico_400Regular });
-  const [mode, setMode] = useState<'initial' | 'email' | 'otp'>('initial');
+  const [mode, setMode] = useState<Mode>('initial');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [otp, setOtp] = useState('');
   const [loading, setLoading] = useState(false);
+  const [rememberMe, setRememberMe] = useState(true);
+
+  // Forgot password states
+  const [forgotEmail, setForgotEmail] = useState('');
+  const [forgotOtpCode, setForgotOtpCode] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
 
   const handleAppleSignIn = async () => {
     try {
@@ -145,6 +155,8 @@ export default function LoginScreen() {
         });
         if (error) {
           Alert.alert(t('common.error'), error.message);
+        } else {
+          await AsyncStorage.setItem('@flinty_remember_me', rememberMe ? 'true' : 'false');
         }
       }
     } catch {
@@ -160,14 +172,16 @@ export default function LoginScreen() {
     if (!email.trim()) return;
     setLoading(true);
     try {
-      // DEV: Try password login first for test accounts
-      if (__DEV__ && password) {
+      // Try password login if password is provided
+      if (password) {
         const { error } = await supabase.auth.signInWithPassword({
           email: email.trim(),
           password: password.trim(),
         });
         if (error) {
           Alert.alert(t('common.error'), error.message);
+        } else {
+          await AsyncStorage.setItem('@flinty_remember_me', rememberMe ? 'true' : 'false');
         }
         setLoading(false);
         return;
@@ -199,7 +213,81 @@ export default function LoginScreen() {
       });
       if (error) {
         Alert.alert(t('common.error'), error.message);
+      } else {
+        await AsyncStorage.setItem('@flinty_remember_me', rememberMe ? 'true' : 'false');
       }
+    } catch {
+      Alert.alert(t('common.error'));
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleForgotSendCode = async () => {
+    if (!forgotEmail.trim()) return;
+    setLoading(true);
+    try {
+      const { error } = await supabase.auth.signInWithOtp({
+        email: forgotEmail.trim(),
+      });
+      if (error) {
+        Alert.alert(t('common.error'), error.message);
+      } else {
+        setMode('forgotOtp');
+      }
+    } catch {
+      Alert.alert(t('common.error'));
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleVerifyAndReset = async () => {
+    if (!forgotOtpCode.trim() || !newPassword || !confirmPassword) return;
+
+    if (newPassword !== confirmPassword) {
+      Alert.alert(t('common.error'), t('auth.passwordMismatch'));
+      return;
+    }
+    if (newPassword.length < 6) {
+      Alert.alert(t('common.error'), t('auth.passwordTooShort'));
+      return;
+    }
+
+    setLoading(true);
+    try {
+      // Verify OTP first — this creates a session
+      const { error: otpError } = await supabase.auth.verifyOtp({
+        email: forgotEmail.trim(),
+        token: forgotOtpCode.trim(),
+        type: 'email',
+      });
+      if (otpError) {
+        Alert.alert(t('common.error'), otpError.message);
+        setLoading(false);
+        return;
+      }
+
+      // Now update the password while the session is active
+      const { error: updateError } = await supabase.auth.updateUser({
+        password: newPassword,
+      });
+      if (updateError) {
+        Alert.alert(t('common.error'), updateError.message);
+        setLoading(false);
+        return;
+      }
+
+      // Sign out so the user can log in with new password
+      await supabase.auth.signOut();
+      Alert.alert(t('common.success'), t('auth.passwordResetSuccess'));
+
+      // Reset state and go back to email mode
+      setForgotEmail('');
+      setForgotOtpCode('');
+      setNewPassword('');
+      setConfirmPassword('');
+      setMode('email');
     } catch {
       Alert.alert(t('common.error'));
     } finally {
@@ -272,15 +360,36 @@ export default function LoginScreen() {
               autoCapitalize="none"
               autoComplete="email"
             />
-            {__DEV__ && (
-              <Input
-                label="Password (dev only)"
-                placeholder="Enter password"
-                value={password}
-                onChangeText={setPassword}
-                secureTextEntry
-              />
-            )}
+            <Input
+              label={t('auth.password')}
+              placeholder={t('auth.passwordPlaceholder')}
+              value={password}
+              onChangeText={setPassword}
+              secureTextEntry
+            />
+            <View style={styles.emailExtras}>
+              <TouchableOpacity
+                style={styles.rememberMe}
+                onPress={() => setRememberMe((v) => !v)}
+                activeOpacity={0.7}
+              >
+                {rememberMe ? (
+                  <CheckSquare size={20} color={Colors.accent} strokeWidth={1.5} />
+                ) : (
+                  <Square size={20} color={Colors.textTertiary} strokeWidth={1.5} />
+                )}
+                <Text style={styles.rememberMeText}>{t('auth.rememberMe')}</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={() => {
+                  setForgotEmail(email);
+                  setMode('forgotPassword');
+                }}
+                activeOpacity={0.7}
+              >
+                <Text style={styles.forgotPasswordText}>{t('auth.forgotPassword')}</Text>
+              </TouchableOpacity>
+            </View>
             <Button
               title={t('common.next')}
               onPress={handleEmailSubmit}
@@ -309,6 +418,77 @@ export default function LoginScreen() {
               fullWidth
               size="lg"
             />
+          </View>
+        )}
+
+        {mode === 'forgotPassword' && (
+          <View style={styles.form}>
+            <Text style={styles.otpInfo}>{t('auth.forgotPasswordInfo')}</Text>
+            <Input
+              label={t('auth.signInEmail')}
+              placeholder={t('auth.emailPlaceholder')}
+              value={forgotEmail}
+              onChangeText={setForgotEmail}
+              keyboardType="email-address"
+              autoCapitalize="none"
+              autoComplete="email"
+            />
+            <Button
+              title={t('auth.sendResetCode')}
+              onPress={handleForgotSendCode}
+              loading={loading}
+              fullWidth
+              size="lg"
+            />
+            <TouchableOpacity
+              onPress={() => setMode('email')}
+              activeOpacity={0.7}
+              style={styles.backToLogin}
+            >
+              <Text style={styles.forgotPasswordText}>{t('auth.backToLogin')}</Text>
+            </TouchableOpacity>
+          </View>
+        )}
+
+        {mode === 'forgotOtp' && (
+          <View style={styles.form}>
+            <Text style={styles.otpInfo}>{t('auth.otpSent')}</Text>
+            <Input
+              label=""
+              placeholder={t('auth.otpPlaceholder')}
+              value={forgotOtpCode}
+              onChangeText={setForgotOtpCode}
+              keyboardType="number-pad"
+              maxLength={6}
+            />
+            <Input
+              label={t('auth.newPassword')}
+              placeholder={t('auth.newPasswordPlaceholder')}
+              value={newPassword}
+              onChangeText={setNewPassword}
+              secureTextEntry
+            />
+            <Input
+              label={t('auth.confirmPassword')}
+              placeholder={t('auth.confirmPasswordPlaceholder')}
+              value={confirmPassword}
+              onChangeText={setConfirmPassword}
+              secureTextEntry
+            />
+            <Button
+              title={t('auth.resetPassword')}
+              onPress={handleVerifyAndReset}
+              loading={loading}
+              fullWidth
+              size="lg"
+            />
+            <TouchableOpacity
+              onPress={() => setMode('email')}
+              activeOpacity={0.7}
+              style={styles.backToLogin}
+            >
+              <Text style={styles.forgotPasswordText}>{t('auth.backToLogin')}</Text>
+            </TouchableOpacity>
           </View>
         )}
       </ScrollView>
@@ -393,5 +573,29 @@ const styles = StyleSheet.create({
     color: Colors.textSecondary,
     marginBottom: Spacing.md,
     lineHeight: 22,
+  },
+  emailExtras: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: Spacing.sm,
+  },
+  rememberMe: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.sm,
+  },
+  rememberMeText: {
+    fontSize: FontSize.sm,
+    color: Colors.textSecondary,
+  },
+  forgotPasswordText: {
+    fontSize: FontSize.sm,
+    color: Colors.accent,
+    fontWeight: FontWeight.medium,
+  },
+  backToLogin: {
+    alignItems: 'center',
+    marginTop: Spacing.sm,
   },
 });

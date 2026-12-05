@@ -18,7 +18,22 @@
     "otpSent": "Dogrulama kodu e-posta adresinize gonderildi",
     "otpPlaceholder": "Dogrulama kodunu girin",
     "verify": "Dogrula",
-    "signOut": "Cikis Yap"
+    "signOut": "Cikis Yap",
+    "password": "Şifre",
+    "passwordPlaceholder": "Şifrenizi girin",
+    "forgotPassword": "Şifremi unuttum?",
+    "forgotPasswordInfo": "Doğrulama kodu almak için e-posta adresinizi girin",
+    "sendResetCode": "Sıfırlama Kodu Gönder",
+    "backToLogin": "Girişe dön",
+    "newPassword": "Yeni Şifre",
+    "newPasswordPlaceholder": "Yeni şifrenizi girin",
+    "confirmPassword": "Şifre Tekrar",
+    "confirmPasswordPlaceholder": "Yeni şifrenizi tekrar girin",
+    "resetPassword": "Şifreyi Sıfırla",
+    "passwordMismatch": "Şifreler uyuşmuyor",
+    "passwordTooShort": "Şifre en az 6 karakter olmalıdır",
+    "passwordResetSuccess": "Şifre başarıyla sıfırlandı!",
+    "rememberMe": "Beni hatırla"
   },
   "onboarding": {
     "title": "Profilinizi Olusturun",
@@ -164,6 +179,11 @@
     "premiumFeatures": "Sinirsiz gunluk istek, oncelikli yerlestirme ve daha fazlasi",
     "restorePurchases": "Satin Almalari Geri Yukle",
     "notifications": "Bildirimler",
+    "changePassword": "Şifre Değiştir",
+    "changePasswordInfo": "{{email}} adresine doğrulama kodu göndereceğiz",
+    "sendVerificationCode": "Doğrulama Kodu Gönder",
+    "changePasswordButton": "Şifreyi Değiştir",
+    "passwordChanged": "Şifre başarıyla değiştirildi!",
     "adminPanel": "Yonetim Paneli",
     "reportProblem": "Sorun Bildir",
     "viewedToday": "Bugun {{count}} kez goruntulendi"
@@ -232,7 +252,8 @@
     "done": "Tamam",
     "close": "Kapat",
     "back": "Geri",
-    "next": "Ileri"
+    "next": "İleri",
+    "success": "Başarılı"
   },
   "premium": {
     "like_limitTitle": "Gunluk begeni limitiniz doldu",

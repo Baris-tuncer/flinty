@@ -18,7 +18,22 @@
     "otpSent": "We sent a verification code to your email",
     "otpPlaceholder": "Enter verification code",
     "verify": "Verify",
-    "signOut": "Sign Out"
+    "signOut": "Sign Out",
+    "password": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "forgotPassword": "Forgot password?",
+    "forgotPasswordInfo": "Enter your email to receive a verification code",
+    "sendResetCode": "Send Reset Code",
+    "backToLogin": "Back to login",
+    "newPassword": "New Password",
+    "newPasswordPlaceholder": "Enter new password",
+    "confirmPassword": "Confirm Password",
+    "confirmPasswordPlaceholder": "Re-enter new password",
+    "resetPassword": "Reset Password",
+    "passwordMismatch": "Passwords do not match",
+    "passwordTooShort": "Password must be at least 6 characters",
+    "passwordResetSuccess": "Password reset successfully!",
+    "rememberMe": "Remember me"
   },
   "onboarding": {
     "title": "Create Your Profile",
@@ -164,6 +179,11 @@
     "premiumFeatures": "Unlimited daily requests, priority placement, and more",
     "restorePurchases": "Restore Purchases",
     "notifications": "Notifications",
+    "changePassword": "Change Password",
+    "changePasswordInfo": "We will send a verification code to {{email}}",
+    "sendVerificationCode": "Send Verification Code",
+    "changePasswordButton": "Change Password",
+    "passwordChanged": "Password changed successfully!",
     "adminPanel": "Admin Panel",
     "reportProblem": "Report a Problem",
     "viewedToday": "Viewed {{count}} times today"
@@ -232,7 +252,8 @@
     "done": "Done",
     "close": "Close",
     "back": "Back",
-    "next": "Next"
+    "next": "Next",
+    "success": "Success"
   },
   "premium": {
     "like_limitTitle": "You've reached your daily like limit",

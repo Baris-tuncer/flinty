@@ -16,7 +16,22 @@
     "otpSent": "Enviamos un codigo de verificacion a tu email",
     "otpPlaceholder": "Ingresa el codigo de verificacion",
     "verify": "Verificar",
-    "signOut": "Cerrar sesion"
+    "signOut": "Cerrar sesion",
+    "password": "Contraseña",
+    "passwordPlaceholder": "Ingresa tu contraseña",
+    "forgotPassword": "¿Olvidaste tu contraseña?",
+    "forgotPasswordInfo": "Ingresa tu email para recibir un código de verificación",
+    "sendResetCode": "Enviar código",
+    "backToLogin": "Volver al inicio de sesión",
+    "newPassword": "Nueva contraseña",
+    "newPasswordPlaceholder": "Ingresa la nueva contraseña",
+    "confirmPassword": "Confirmar contraseña",
+    "confirmPasswordPlaceholder": "Ingresa la nueva contraseña de nuevo",
+    "resetPassword": "Restablecer contraseña",
+    "passwordMismatch": "Las contraseñas no coinciden",
+    "passwordTooShort": "La contraseña debe tener al menos 6 caracteres",
+    "passwordResetSuccess": "¡Contraseña restablecida con éxito!",
+    "rememberMe": "Recordarme"
   },
   "onboarding": {
     "title": "Crea tu perfil",
@@ -162,6 +177,11 @@
     "premiumFeatures": "Solicitudes ilimitadas, colocacion prioritaria y mas",
     "restorePurchases": "Restaurar compras",
     "notifications": "Notificaciones",
+    "changePassword": "Cambiar contraseña",
+    "changePasswordInfo": "Enviaremos un código de verificación a {{email}}",
+    "sendVerificationCode": "Enviar código",
+    "changePasswordButton": "Cambiar contraseña",
+    "passwordChanged": "¡Contraseña cambiada con éxito!",
     "adminPanel": "Panel de administracion",
     "reportProblem": "Reportar un problema",
     "viewedToday": "Visto {{count}} veces hoy"
@@ -230,7 +250,8 @@
     "done": "Listo",
     "close": "Cerrar",
     "back": "Atras",
-    "next": "Siguiente"
+    "next": "Siguiente",
+    "success": "Éxito"
   },
   "premium": {
     "like_limitTitle": "Limite diario de likes alcanzado",
