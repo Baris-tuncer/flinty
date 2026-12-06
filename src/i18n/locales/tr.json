@@ -186,6 +186,18 @@
     "passwordChanged": "Şifre başarıyla değiştirildi!",
     "adminPanel": "Yonetim Paneli",
     "reportProblem": "Sorun Bildir",
+    "reportProblemInfo": "Neyin yanlış gittiğini bize anlatın, inceleyeceğiz.",
+    "problemCategory": "Kategori",
+    "problemTitle": "Konu",
+    "problemTitlePlaceholder": "Sorunun kısa özeti",
+    "problemDescription": "Açıklama",
+    "problemDescriptionPlaceholder": "Sorunu detaylı olarak açıklayın...",
+    "problemCategoryBug": "Hata",
+    "problemCategoryAccount": "Hesap Sorunu",
+    "problemCategoryFeature": "Özellik İsteği",
+    "problemCategoryOther": "Diğer",
+    "submitReport": "Gönder",
+    "reportSubmitted": "Raporunuz gönderildi. En kısa sürede inceleyeceğiz.",
     "viewedToday": "Bugun {{count}} kez goruntulendi"
   },
   "legal": {

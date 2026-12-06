@@ -10,6 +10,7 @@ import {
   Switch,
   Linking,
   Platform,
+  TextInput,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
@@ -107,6 +108,11 @@ export default function SettingsScreen() {
   const [cpNewPassword, setCpNewPassword] = useState('');
   const [cpConfirmPassword, setCpConfirmPassword] = useState('');
   const [cpLoading, setCpLoading] = useState(false);
+  const [showReportProblem, setShowReportProblem] = useState(false);
+  const [rpCategory, setRpCategory] = useState<'bug' | 'account_issue' | 'feature_request' | 'other'>('bug');
+  const [rpTitle, setRpTitle] = useState('');
+  const [rpDescription, setRpDescription] = useState('');
+  const [rpLoading, setRpLoading] = useState(false);
 
   useEffect(() => {
     checkNotificationStatus();
@@ -244,6 +250,37 @@ export default function SettingsScreen() {
     }
   };
 
+  const handleReportProblemOpen = () => {
+    setRpCategory('bug');
+    setRpTitle('');
+    setRpDescription('');
+    setShowReportProblem(true);
+  };
+
+  const handleSubmitReport = async () => {
+    if (!rpTitle.trim() || !rpDescription.trim()) return;
+    if (!user) return;
+    setRpLoading(true);
+    try {
+      const { error } = await supabase.from('problem_reports').insert({
+        reporter_id: user.id,
+        category: rpCategory,
+        title: rpTitle.trim(),
+        description: rpDescription.trim(),
+      });
+      if (error) {
+        Alert.alert(t('common.error'), error.message);
+      } else {
+        Alert.alert(t('common.success'), t('profile.reportSubmitted'));
+        setShowReportProblem(false);
+      }
+    } catch {
+      Alert.alert(t('common.error'));
+    } finally {
+      setRpLoading(false);
+    }
+  };
+
   const handleSignOut = () => {
     Alert.alert('', t('auth.signOut') + '?', [
       { text: t('profile.cancel'), style: 'cancel' },
@@ -321,9 +358,7 @@ export default function SettingsScreen() {
         <SettingsRow
           icon={<MessageCircle size={20} color={Colors.textSecondary} strokeWidth={1.5} />}
           label={t('profile.reportProblem')}
-          onPress={() => {
-            Linking.openURL('mailto:support@flinty.app?subject=Flinty%20-%20Report%20a%20Problem');
-          }}
+          onPress={handleReportProblemOpen}
         />
         {profile.is_admin && (
           <SettingsRow
@@ -409,6 +444,76 @@ export default function SettingsScreen() {
               })}
             </Text>
           </View>
+        </SafeAreaView>
+      </Modal>
+
+      {/* Report Problem Modal */}
+      <Modal visible={showReportProblem} animationType="slide" presentationStyle="pageSheet">
+        <SafeAreaView style={styles.premiumContainer}>
+          <View style={styles.premiumHeader}>
+            <Text style={styles.premiumHeaderTitle}>{t('profile.reportProblem')}</Text>
+            <TouchableOpacity onPress={() => setShowReportProblem(false)}>
+              <Text style={styles.doneText}>{t('common.close')}</Text>
+            </TouchableOpacity>
+          </View>
+
+          <ScrollView
+            style={{ flex: 1 }}
+            contentContainerStyle={styles.reportFormContent}
+            keyboardShouldPersistTaps="handled"
+          >
+            <Text style={styles.reportFormInfo}>{t('profile.reportProblemInfo')}</Text>
+
+            <Text style={styles.reportFormLabel}>{t('profile.problemCategory')}</Text>
+            <View style={styles.categoryPicker}>
+              {(['bug', 'account_issue', 'feature_request', 'other'] as const).map((cat) => (
+                <TouchableOpacity
+                  key={cat}
+                  style={[
+                    styles.categoryOption,
+                    rpCategory === cat && styles.categoryOptionActive,
+                  ]}
+                  onPress={() => setRpCategory(cat)}
+                >
+                  <Text
+                    style={[
+                      styles.categoryOptionText,
+                      rpCategory === cat && styles.categoryOptionTextActive,
+                    ]}
+                  >
+                    {t(`profile.problemCategory${cat === 'bug' ? 'Bug' : cat === 'account_issue' ? 'Account' : cat === 'feature_request' ? 'Feature' : 'Other'}`)}
+                  </Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+
+            <Input
+              label={t('profile.problemTitle')}
+              placeholder={t('profile.problemTitlePlaceholder')}
+              value={rpTitle}
+              onChangeText={setRpTitle}
+            />
+
+            <Text style={styles.reportFormLabel}>{t('profile.problemDescription')}</Text>
+            <TextInput
+              style={styles.reportTextArea}
+              placeholder={t('profile.problemDescriptionPlaceholder')}
+              placeholderTextColor={Colors.textTertiary}
+              value={rpDescription}
+              onChangeText={setRpDescription}
+              multiline
+              numberOfLines={4}
+              textAlignVertical="top"
+            />
+
+            <Button
+              title={t('profile.submitReport')}
+              onPress={handleSubmitReport}
+              loading={rpLoading}
+              fullWidth
+              size="lg"
+            />
+          </ScrollView>
         </SafeAreaView>
       </Modal>
 
@@ -751,6 +856,60 @@ const styles = StyleSheet.create({
     color: Colors.textSecondary,
   },
   // Change Password Modal
+  // Report Problem Modal
+  reportFormContent: {
+    padding: Spacing.xxl,
+  },
+  reportFormInfo: {
+    fontSize: FontSize.md,
+    color: Colors.textSecondary,
+    lineHeight: 22,
+    marginBottom: Spacing.xxl,
+  },
+  reportFormLabel: {
+    fontSize: FontSize.sm,
+    fontWeight: FontWeight.medium,
+    color: Colors.textSecondary,
+    marginBottom: Spacing.sm,
+  },
+  categoryPicker: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: Spacing.sm,
+    marginBottom: Spacing.lg,
+  },
+  categoryOption: {
+    paddingHorizontal: Spacing.lg,
+    paddingVertical: Spacing.sm,
+    borderRadius: BorderRadius.full,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    backgroundColor: Colors.surface,
+  },
+  categoryOptionActive: {
+    borderColor: Colors.accent,
+    backgroundColor: Colors.accentLight,
+  },
+  categoryOptionText: {
+    fontSize: FontSize.sm,
+    color: Colors.textSecondary,
+  },
+  categoryOptionTextActive: {
+    color: Colors.accent,
+    fontWeight: FontWeight.semibold,
+  },
+  reportTextArea: {
+    backgroundColor: Colors.surface,
+    borderRadius: BorderRadius.md,
+    paddingHorizontal: Spacing.lg,
+    paddingVertical: Spacing.md,
+    fontSize: FontSize.md,
+    color: Colors.textPrimary,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    minHeight: 120,
+    marginBottom: Spacing.lg,
+  },
   changePasswordContent: {
     flex: 1,
     alignItems: 'center',

@@ -184,6 +184,18 @@
     "passwordChanged": "Mot de passe changé avec succès !",
     "adminPanel": "Panneau d'administration",
     "reportProblem": "Signaler un probleme",
+    "reportProblemInfo": "Dites-nous ce qui ne va pas et nous examinerons le probleme.",
+    "problemCategory": "Categorie",
+    "problemTitle": "Sujet",
+    "problemTitlePlaceholder": "Resume du probleme",
+    "problemDescription": "Description",
+    "problemDescriptionPlaceholder": "Decrivez le probleme en detail...",
+    "problemCategoryBug": "Bug",
+    "problemCategoryAccount": "Probleme de compte",
+    "problemCategoryFeature": "Demande de fonctionnalite",
+    "problemCategoryOther": "Autre",
+    "submitReport": "Envoyer",
+    "reportSubmitted": "Votre rapport a ete soumis. Nous l'examinerons sous peu.",
     "viewedToday": "Vu {{count}} fois aujourd'hui"
   },
   "legal": {

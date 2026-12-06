@@ -186,6 +186,18 @@
     "passwordChanged": "Password changed successfully!",
     "adminPanel": "Admin Panel",
     "reportProblem": "Report a Problem",
+    "reportProblemInfo": "Tell us what went wrong and we will look into it.",
+    "problemCategory": "Category",
+    "problemTitle": "Subject",
+    "problemTitlePlaceholder": "Brief summary of the issue",
+    "problemDescription": "Description",
+    "problemDescriptionPlaceholder": "Describe the issue in detail...",
+    "problemCategoryBug": "Bug",
+    "problemCategoryAccount": "Account Issue",
+    "problemCategoryFeature": "Feature Request",
+    "problemCategoryOther": "Other",
+    "submitReport": "Submit",
+    "reportSubmitted": "Your report has been submitted. We will review it shortly.",
     "viewedToday": "Viewed {{count}} times today"
   },
   "legal": {

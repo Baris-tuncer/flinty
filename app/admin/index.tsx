@@ -25,6 +25,7 @@ import {
   CheckCircle,
   Eye,
   MessageCircle,
+  Bug,
 } from 'lucide-react-native';
 import {
   Colors,
@@ -36,9 +37,9 @@ import {
 } from '../../src/constants/theme';
 import { supabase } from '../../src/lib/supabase';
 import { useAuth } from '../../src/contexts/AuthContext';
-import { Profile, UserBlockReport } from '../../src/types/database';
+import { Profile, UserBlockReport, ProblemReport } from '../../src/types/database';
 
-type Tab = 'users' | 'reports';
+type Tab = 'users' | 'reports' | 'problems';
 
 interface ReportWithProfiles extends UserBlockReport {
   reporter: Profile | null;
@@ -57,12 +58,16 @@ export default function AdminScreen() {
   const [searchQuery, setSearchQuery] = useState('');
   const [togglingUserId, setTogglingUserId] = useState<string | null>(null);
   const [selectedUser, setSelectedUser] = useState<Profile | null>(null);
+  const [problemReports, setProblemReports] = useState<(ProblemReport & { reporter?: Profile })[]>([]);
+  const [selectedProblem, setSelectedProblem] = useState<(ProblemReport & { reporter?: Profile }) | null>(null);
+  const [updatingProblemId, setUpdatingProblemId] = useState<string | null>(null);
 
   const [seedUnreadCount, setSeedUnreadCount] = useState(0);
 
   const totalUsers = users.length;
   const activeUsers = users.filter((u) => u.is_active).length;
   const totalReports = reports.length;
+  const openProblems = problemReports.filter((p) => p.status === 'open' || p.status === 'in_progress').length;
 
   const fetchUsers = useCallback(async () => {
     const { data, error } = await supabase
@@ -112,6 +117,36 @@ export default function AdminScreen() {
     }
   }, []);
 
+  const fetchProblemReports = useCallback(async () => {
+    const { data, error } = await supabase
+      .from('problem_reports')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (!error && data) {
+      const items = data as ProblemReport[];
+      const reporterIds = [...new Set(items.map((r) => r.reporter_id))];
+
+      let profilesMap: Record<string, Profile> = {};
+      if (reporterIds.length > 0) {
+        const { data: profilesData } = await supabase
+          .from('profiles')
+          .select('*')
+          .in('id', reporterIds);
+
+        if (profilesData) {
+          (profilesData as Profile[]).forEach((p) => {
+            profilesMap[p.id] = p;
+          });
+        }
+      }
+
+      setProblemReports(
+        items.map((r) => ({ ...r, reporter: profilesMap[r.reporter_id] }))
+      );
+    }
+  }, []);
+
   const fetchSeedUnread = useCallback(async () => {
     const { data } = await supabase.rpc('get_seed_unread_count');
     if (typeof data === 'number') {
@@ -120,8 +155,8 @@ export default function AdminScreen() {
   }, []);
 
   const fetchData = useCallback(async () => {
-    await Promise.all([fetchUsers(), fetchReports(), fetchSeedUnread()]);
-  }, [fetchUsers, fetchReports, fetchSeedUnread]);
+    await Promise.all([fetchUsers(), fetchReports(), fetchProblemReports(), fetchSeedUnread()]);
+  }, [fetchUsers, fetchReports, fetchProblemReports, fetchSeedUnread]);
 
   useEffect(() => {
     setLoading(true);
@@ -423,6 +458,154 @@ export default function AdminScreen() {
           </View>
         ) : null}
       </View>
+    );
+  };
+
+  const handleUpdateProblemStatus = async (
+    problemId: string,
+    newStatus: 'open' | 'in_progress' | 'resolved' | 'closed'
+  ) => {
+    setUpdatingProblemId(problemId);
+    const { error } = await supabase
+      .from('problem_reports')
+      .update({ status: newStatus })
+      .eq('id', problemId);
+
+    if (error) {
+      Alert.alert('Error', 'Failed to update status.');
+    } else {
+      setProblemReports((prev) =>
+        prev.map((p) => (p.id === problemId ? { ...p, status: newStatus } : p))
+      );
+      if (selectedProblem?.id === problemId) {
+        setSelectedProblem((prev) => prev ? { ...prev, status: newStatus } : null);
+      }
+    }
+    setUpdatingProblemId(null);
+  };
+
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case 'open': return Colors.warning;
+      case 'in_progress': return Colors.accent;
+      case 'resolved': return Colors.success;
+      case 'closed': return Colors.textTertiary;
+      default: return Colors.textTertiary;
+    }
+  };
+
+  const getStatusBg = (status: string) => {
+    switch (status) {
+      case 'open': return '#FFF7ED';
+      case 'in_progress': return Colors.accentLight;
+      case 'resolved': return '#ECFDF5';
+      case 'closed': return Colors.surface;
+      default: return Colors.surface;
+    }
+  };
+
+  const getCategoryLabel = (cat: string) => {
+    switch (cat) {
+      case 'bug': return 'Bug';
+      case 'account_issue': return 'Account';
+      case 'feature_request': return 'Feature';
+      case 'other': return 'Other';
+      default: return cat;
+    }
+  };
+
+  const renderProblemCard = ({ item }: { item: ProblemReport & { reporter?: Profile } }) => (
+    <TouchableOpacity
+      style={styles.reportCard}
+      onPress={() => setSelectedProblem(item)}
+      activeOpacity={0.7}
+    >
+      <View style={styles.reportHeader}>
+        <Bug size={16} color={Colors.accent} strokeWidth={1.5} />
+        <Text style={styles.reportReason}>{getCategoryLabel(item.category)}</Text>
+        <View style={{ flex: 1 }} />
+        <View style={[styles.statusBadge, { backgroundColor: getStatusBg(item.status) }]}>
+          <Text style={[styles.statusBadgeText, { color: getStatusColor(item.status) }]}>
+            {item.status.replace('_', ' ')}
+          </Text>
+        </View>
+      </View>
+
+      <Text style={styles.problemTitle} numberOfLines={1}>{item.title}</Text>
+      <Text style={styles.problemDesc} numberOfLines={2}>{item.description}</Text>
+
+      <View style={styles.problemFooter}>
+        <Text style={styles.reportDate}>
+          {item.reporter?.full_name ?? 'Unknown'}
+        </Text>
+        <Text style={styles.reportDate}>{formatDate(item.created_at)}</Text>
+      </View>
+    </TouchableOpacity>
+  );
+
+  const renderProblemDetail = () => {
+    if (!selectedProblem) return null;
+
+    const statuses: Array<'open' | 'in_progress' | 'resolved' | 'closed'> = [
+      'open', 'in_progress', 'resolved', 'closed',
+    ];
+
+    return (
+      <Modal
+        visible={!!selectedProblem}
+        animationType="slide"
+        presentationStyle="pageSheet"
+      >
+        <SafeAreaView style={styles.modalContainer}>
+          <View style={styles.modalHeader}>
+            <Text style={styles.modalTitle}>Problem Details</Text>
+            <TouchableOpacity onPress={() => setSelectedProblem(null)}>
+              <Text style={styles.modalDoneText}>Done</Text>
+            </TouchableOpacity>
+          </View>
+
+          <ScrollView
+            style={styles.modalScroll}
+            contentContainerStyle={styles.modalScrollContent}
+            showsVerticalScrollIndicator={false}
+          >
+            <View style={styles.detailSection}>
+              <DetailRow label="Category" value={getCategoryLabel(selectedProblem.category)} />
+              <DetailRow label="Status" value={selectedProblem.status.replace('_', ' ')} />
+              <DetailRow label="Reporter" value={selectedProblem.reporter?.full_name ?? 'Unknown'} />
+              <DetailRow label="Email" value={selectedProblem.reporter?.email ?? 'N/A'} />
+              <DetailRow label="Date" value={formatDate(selectedProblem.created_at)} />
+              <DetailRow label="Subject" value={selectedProblem.title} />
+              <DetailRow label="Description" value={selectedProblem.description} />
+            </View>
+
+            <Text style={styles.problemStatusTitle}>Update Status</Text>
+            <View style={styles.problemStatusRow}>
+              {statuses.map((s) => (
+                <TouchableOpacity
+                  key={s}
+                  style={[
+                    styles.problemStatusBtn,
+                    { borderColor: getStatusColor(s) },
+                    selectedProblem.status === s && { backgroundColor: getStatusBg(s) },
+                  ]}
+                  onPress={() => handleUpdateProblemStatus(selectedProblem.id, s)}
+                  disabled={updatingProblemId === selectedProblem.id}
+                >
+                  <Text
+                    style={[
+                      styles.problemStatusBtnText,
+                      { color: getStatusColor(s) },
+                    ]}
+                  >
+                    {s.replace('_', ' ')}
+                  </Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+          </ScrollView>
+        </SafeAreaView>
+      </Modal>
     );
   };
 
@@ -738,6 +921,26 @@ export default function AdminScreen() {
             Reports ({totalReports})
           </Text>
         </TouchableOpacity>
+        <TouchableOpacity
+          style={[styles.tab, activeTab === 'problems' && styles.tabActive]}
+          onPress={() => setActiveTab('problems')}
+        >
+          <Bug
+            size={16}
+            color={
+              activeTab === 'problems' ? Colors.white : Colors.textSecondary
+            }
+            strokeWidth={1.5}
+          />
+          <Text
+            style={[
+              styles.tabText,
+              activeTab === 'problems' && styles.tabTextActive,
+            ]}
+          >
+            Problems ({openProblems})
+          </Text>
+        </TouchableOpacity>
       </View>
 
       {/* Content */}
@@ -745,6 +948,30 @@ export default function AdminScreen() {
         <View style={styles.centeredContainer}>
           <ActivityIndicator size="large" color={Colors.accent} />
         </View>
+      ) : activeTab === 'problems' ? (
+        <FlatList
+          data={problemReports}
+          keyExtractor={(item) => item.id}
+          renderItem={renderProblemCard}
+          contentContainerStyle={styles.listContent}
+          showsVerticalScrollIndicator={false}
+          refreshControl={
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={handleRefresh}
+              tintColor={Colors.accent}
+            />
+          }
+          ListEmptyComponent={
+            <View style={styles.emptyContainer}>
+              <Bug size={40} color={Colors.textTertiary} strokeWidth={1} />
+              <Text style={styles.emptyTitle}>No problems reported</Text>
+              <Text style={styles.emptySubtitle}>
+                No problem reports have been submitted yet.
+              </Text>
+            </View>
+          }
+        />
       ) : activeTab === 'users' ? (
         <FlatList
           data={filteredUsers}
@@ -799,6 +1026,8 @@ export default function AdminScreen() {
 
       {/* User Detail Modal */}
       {renderUserDetail()}
+      {/* Problem Detail Modal */}
+      {renderProblemDetail()}
     </SafeAreaView>
   );
 }
@@ -1354,5 +1583,53 @@ const styles = StyleSheet.create({
     fontSize: FontSize.md,
     fontWeight: FontWeight.semibold,
     color: Colors.white,
+  },
+  // Problem cards
+  problemTitle: {
+    fontSize: FontSize.md,
+    fontWeight: FontWeight.semibold,
+    color: Colors.textPrimary,
+    marginTop: Spacing.sm,
+    paddingHorizontal: Spacing.md,
+  },
+  problemDesc: {
+    fontSize: FontSize.sm,
+    color: Colors.textSecondary,
+    marginTop: Spacing.xs,
+    paddingHorizontal: Spacing.md,
+    lineHeight: 20,
+  },
+  problemFooter: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: Spacing.md,
+    paddingVertical: Spacing.sm,
+    marginTop: Spacing.sm,
+    borderTopWidth: 1,
+    borderTopColor: Colors.border,
+  },
+  problemStatusTitle: {
+    fontSize: FontSize.md,
+    fontWeight: FontWeight.semibold,
+    color: Colors.textPrimary,
+    marginTop: Spacing.xxl,
+    marginBottom: Spacing.md,
+  },
+  problemStatusRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: Spacing.sm,
+  },
+  problemStatusBtn: {
+    paddingHorizontal: Spacing.lg,
+    paddingVertical: Spacing.sm,
+    borderRadius: BorderRadius.full,
+    borderWidth: 1,
+  },
+  problemStatusBtnText: {
+    fontSize: FontSize.sm,
+    fontWeight: FontWeight.medium,
+    textTransform: 'capitalize',
   },
 });

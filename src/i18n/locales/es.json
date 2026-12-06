@@ -184,6 +184,18 @@
     "passwordChanged": "¡Contraseña cambiada con éxito!",
     "adminPanel": "Panel de administracion",
     "reportProblem": "Reportar un problema",
+    "reportProblemInfo": "Cuentanos que salio mal y lo revisaremos.",
+    "problemCategory": "Categoria",
+    "problemTitle": "Asunto",
+    "problemTitlePlaceholder": "Resumen breve del problema",
+    "problemDescription": "Descripcion",
+    "problemDescriptionPlaceholder": "Describe el problema en detalle...",
+    "problemCategoryBug": "Error",
+    "problemCategoryAccount": "Problema de cuenta",
+    "problemCategoryFeature": "Solicitud de funcion",
+    "problemCategoryOther": "Otro",
+    "submitReport": "Enviar",
+    "reportSubmitted": "Tu reporte ha sido enviado. Lo revisaremos pronto.",
     "viewedToday": "Visto {{count}} veces hoy"
   },
   "legal": {

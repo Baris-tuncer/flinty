@@ -370,6 +370,19 @@ authorization_url_path = "/oauth/consent"
 # Allow dynamic client registration
 allow_dynamic_registration = false
 
+# Public web pages (no auth required)
+[functions.privacy-policy]
+verify_jwt = false
+
+[functions.terms-of-service]
+verify_jwt = false
+
+[functions.website]
+verify_jwt = false
+
+[functions.support]
+verify_jwt = false
+
 [edge_runtime]
 enabled = true
 # Supported request policies: `oneshot`, `per_worker`.

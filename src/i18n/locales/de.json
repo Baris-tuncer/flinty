@@ -184,6 +184,18 @@
     "passwordChanged": "Passwort erfolgreich geändert!",
     "adminPanel": "Admin-Bereich",
     "reportProblem": "Problem melden",
+    "reportProblemInfo": "Teilen Sie uns mit, was schiefgelaufen ist, und wir werden es pruefen.",
+    "problemCategory": "Kategorie",
+    "problemTitle": "Betreff",
+    "problemTitlePlaceholder": "Kurze Zusammenfassung des Problems",
+    "problemDescription": "Beschreibung",
+    "problemDescriptionPlaceholder": "Beschreiben Sie das Problem im Detail...",
+    "problemCategoryBug": "Fehler",
+    "problemCategoryAccount": "Kontoproblem",
+    "problemCategoryFeature": "Funktionswunsch",
+    "problemCategoryOther": "Sonstiges",
+    "submitReport": "Absenden",
+    "reportSubmitted": "Ihr Bericht wurde gesendet. Wir werden ihn in Kuerze pruefen.",
     "viewedToday": "Heute {{count}} Mal angesehen"
   },
   "legal": {

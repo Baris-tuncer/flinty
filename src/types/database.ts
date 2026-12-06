@@ -114,6 +114,21 @@ export interface ProfileView {
   viewer?: Profile;
 }
 
+export type ProblemCategory = 'bug' | 'account_issue' | 'feature_request' | 'other';
+export type ProblemStatus = 'open' | 'in_progress' | 'resolved' | 'closed';
+
+export interface ProblemReport {
+  id: string;
+  reporter_id: string;
+  category: ProblemCategory;
+  title: string;
+  description: string;
+  status: ProblemStatus;
+  admin_notes: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
 export type ReportReason =
   | 'inappropriate_content'
   | 'fake_profile'
