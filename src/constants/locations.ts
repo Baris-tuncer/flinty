@@ -11,6 +11,7 @@ export interface City {
 }
 
 export const TARGET_COUNTRIES: Country[] = [
+  // --- Turkey ---
   {
     code: 'TR',
     name: 'Turkey',
@@ -27,6 +28,7 @@ export const TARGET_COUNTRIES: Country[] = [
       { id: 'eskisehir', name: 'Eskisehir', countryCode: 'TR' },
     ],
   },
+  // --- North America ---
   {
     code: 'US',
     name: 'United States',
@@ -43,6 +45,19 @@ export const TARGET_COUNTRIES: Country[] = [
       { id: 'atlanta', name: 'Atlanta', countryCode: 'US' },
     ],
   },
+  {
+    code: 'CA',
+    name: 'Canada',
+    cities: [
+      { id: 'toronto', name: 'Toronto', countryCode: 'CA' },
+      { id: 'vancouver', name: 'Vancouver', countryCode: 'CA' },
+      { id: 'montreal', name: 'Montreal', countryCode: 'CA' },
+      { id: 'calgary', name: 'Calgary', countryCode: 'CA' },
+      { id: 'ottawa', name: 'Ottawa', countryCode: 'CA' },
+      { id: 'edmonton', name: 'Edmonton', countryCode: 'CA' },
+    ],
+  },
+  // --- Europe ---
   {
     code: 'GB',
     name: 'United Kingdom',
@@ -105,6 +120,15 @@ export const TARGET_COUNTRIES: Country[] = [
     ],
   },
   {
+    code: 'PT',
+    name: 'Portugal',
+    cities: [
+      { id: 'lisbon', name: 'Lisbon', countryCode: 'PT' },
+      { id: 'porto', name: 'Porto', countryCode: 'PT' },
+      { id: 'faro', name: 'Faro', countryCode: 'PT' },
+    ],
+  },
+  {
     code: 'NL',
     name: 'Netherlands',
     cities: [
@@ -116,84 +140,183 @@ export const TARGET_COUNTRIES: Country[] = [
     ],
   },
   {
-    code: 'IN',
-    name: 'India',
+    code: 'BE',
+    name: 'Belgium',
     cities: [
-      { id: 'mumbai', name: 'Mumbai', countryCode: 'IN' },
-      { id: 'delhi', name: 'Delhi', countryCode: 'IN' },
-      { id: 'bangalore', name: 'Bangalore', countryCode: 'IN' },
-      { id: 'hyderabad', name: 'Hyderabad', countryCode: 'IN' },
-      { id: 'chennai', name: 'Chennai', countryCode: 'IN' },
-      { id: 'kolkata', name: 'Kolkata', countryCode: 'IN' },
-      { id: 'pune', name: 'Pune', countryCode: 'IN' },
-      { id: 'ahmedabad', name: 'Ahmedabad', countryCode: 'IN' },
+      { id: 'brussels', name: 'Brussels', countryCode: 'BE' },
+      { id: 'antwerp', name: 'Antwerp', countryCode: 'BE' },
+      { id: 'ghent', name: 'Ghent', countryCode: 'BE' },
     ],
   },
   {
-    code: 'IR',
-    name: 'Iran',
+    code: 'CH',
+    name: 'Switzerland',
     cities: [
-      { id: 'tehran', name: 'Tehran', countryCode: 'IR' },
-      { id: 'isfahan', name: 'Isfahan', countryCode: 'IR' },
-      { id: 'shiraz', name: 'Shiraz', countryCode: 'IR' },
-      { id: 'tabriz', name: 'Tabriz', countryCode: 'IR' },
-      { id: 'mashhad', name: 'Mashhad', countryCode: 'IR' },
+      { id: 'zurich', name: 'Zurich', countryCode: 'CH' },
+      { id: 'geneva', name: 'Geneva', countryCode: 'CH' },
+      { id: 'basel', name: 'Basel', countryCode: 'CH' },
+      { id: 'bern', name: 'Bern', countryCode: 'CH' },
     ],
   },
   {
-    code: 'BR',
-    name: 'Brazil',
+    code: 'AT',
+    name: 'Austria',
     cities: [
-      { id: 'sao-paulo', name: 'Sao Paulo', countryCode: 'BR' },
-      { id: 'rio-de-janeiro', name: 'Rio de Janeiro', countryCode: 'BR' },
-      { id: 'brasilia', name: 'Brasilia', countryCode: 'BR' },
-      { id: 'salvador', name: 'Salvador', countryCode: 'BR' },
-      { id: 'fortaleza', name: 'Fortaleza', countryCode: 'BR' },
-      { id: 'belo-horizonte', name: 'Belo Horizonte', countryCode: 'BR' },
+      { id: 'vienna', name: 'Vienna', countryCode: 'AT' },
+      { id: 'salzburg', name: 'Salzburg', countryCode: 'AT' },
+      { id: 'graz', name: 'Graz', countryCode: 'AT' },
+      { id: 'innsbruck', name: 'Innsbruck', countryCode: 'AT' },
     ],
   },
   {
-    code: 'AR',
-    name: 'Argentina',
+    code: 'IE',
+    name: 'Ireland',
     cities: [
-      { id: 'buenos-aires', name: 'Buenos Aires', countryCode: 'AR' },
-      { id: 'cordoba', name: 'Cordoba', countryCode: 'AR' },
-      { id: 'rosario', name: 'Rosario', countryCode: 'AR' },
-      { id: 'mendoza', name: 'Mendoza', countryCode: 'AR' },
-      { id: 'la-plata', name: 'La Plata', countryCode: 'AR' },
+      { id: 'dublin', name: 'Dublin', countryCode: 'IE' },
+      { id: 'cork', name: 'Cork', countryCode: 'IE' },
+      { id: 'galway', name: 'Galway', countryCode: 'IE' },
     ],
   },
   {
-    code: 'CL',
-    name: 'Chile',
+    code: 'PL',
+    name: 'Poland',
     cities: [
-      { id: 'santiago', name: 'Santiago', countryCode: 'CL' },
-      { id: 'valparaiso', name: 'Valparaiso', countryCode: 'CL' },
-      { id: 'concepcion', name: 'Concepcion', countryCode: 'CL' },
-      { id: 'la-serena', name: 'La Serena', countryCode: 'CL' },
+      { id: 'warsaw', name: 'Warsaw', countryCode: 'PL' },
+      { id: 'krakow', name: 'Krakow', countryCode: 'PL' },
+      { id: 'gdansk', name: 'Gdansk', countryCode: 'PL' },
+      { id: 'wroclaw', name: 'Wroclaw', countryCode: 'PL' },
+      { id: 'poznan', name: 'Poznan', countryCode: 'PL' },
     ],
   },
   {
-    code: 'CA',
-    name: 'Canada',
+    code: 'CZ',
+    name: 'Czech Republic',
     cities: [
-      { id: 'toronto', name: 'Toronto', countryCode: 'CA' },
-      { id: 'vancouver', name: 'Vancouver', countryCode: 'CA' },
-      { id: 'montreal', name: 'Montreal', countryCode: 'CA' },
-      { id: 'calgary', name: 'Calgary', countryCode: 'CA' },
-      { id: 'ottawa', name: 'Ottawa', countryCode: 'CA' },
-      { id: 'edmonton', name: 'Edmonton', countryCode: 'CA' },
+      { id: 'prague', name: 'Prague', countryCode: 'CZ' },
+      { id: 'brno', name: 'Brno', countryCode: 'CZ' },
     ],
   },
   {
-    code: 'PH',
-    name: 'Philippines',
+    code: 'SK',
+    name: 'Slovakia',
     cities: [
-      { id: 'manila', name: 'Manila', countryCode: 'PH' },
-      { id: 'cebu', name: 'Cebu', countryCode: 'PH' },
-      { id: 'davao', name: 'Davao', countryCode: 'PH' },
-      { id: 'quezon-city', name: 'Quezon City', countryCode: 'PH' },
-      { id: 'makati', name: 'Makati', countryCode: 'PH' },
+      { id: 'bratislava', name: 'Bratislava', countryCode: 'SK' },
+      { id: 'kosice', name: 'Kosice', countryCode: 'SK' },
+    ],
+  },
+  {
+    code: 'HU',
+    name: 'Hungary',
+    cities: [
+      { id: 'budapest', name: 'Budapest', countryCode: 'HU' },
+      { id: 'debrecen', name: 'Debrecen', countryCode: 'HU' },
+    ],
+  },
+  {
+    code: 'RO',
+    name: 'Romania',
+    cities: [
+      { id: 'bucharest', name: 'Bucharest', countryCode: 'RO' },
+      { id: 'cluj-napoca', name: 'Cluj-Napoca', countryCode: 'RO' },
+      { id: 'timisoara', name: 'Timisoara', countryCode: 'RO' },
+    ],
+  },
+  {
+    code: 'BG',
+    name: 'Bulgaria',
+    cities: [
+      { id: 'sofia', name: 'Sofia', countryCode: 'BG' },
+      { id: 'plovdiv', name: 'Plovdiv', countryCode: 'BG' },
+    ],
+  },
+  {
+    code: 'GR',
+    name: 'Greece',
+    cities: [
+      { id: 'athens', name: 'Athens', countryCode: 'GR' },
+      { id: 'thessaloniki', name: 'Thessaloniki', countryCode: 'GR' },
+    ],
+  },
+  {
+    code: 'HR',
+    name: 'Croatia',
+    cities: [
+      { id: 'zagreb', name: 'Zagreb', countryCode: 'HR' },
+      { id: 'split', name: 'Split', countryCode: 'HR' },
+      { id: 'dubrovnik', name: 'Dubrovnik', countryCode: 'HR' },
+    ],
+  },
+  {
+    code: 'SI',
+    name: 'Slovenia',
+    cities: [
+      { id: 'ljubljana', name: 'Ljubljana', countryCode: 'SI' },
+      { id: 'maribor', name: 'Maribor', countryCode: 'SI' },
+    ],
+  },
+  {
+    code: 'RS',
+    name: 'Serbia',
+    cities: [
+      { id: 'belgrade', name: 'Belgrade', countryCode: 'RS' },
+      { id: 'novi-sad', name: 'Novi Sad', countryCode: 'RS' },
+      { id: 'nis', name: 'Niš', countryCode: 'RS' },
+    ],
+  },
+  {
+    code: 'BA',
+    name: 'Bosnia and Herzegovina',
+    cities: [
+      { id: 'sarajevo', name: 'Sarajevo', countryCode: 'BA' },
+      { id: 'banja-luka', name: 'Banja Luka', countryCode: 'BA' },
+      { id: 'mostar', name: 'Mostar', countryCode: 'BA' },
+    ],
+  },
+  {
+    code: 'ME',
+    name: 'Montenegro',
+    cities: [
+      { id: 'podgorica', name: 'Podgorica', countryCode: 'ME' },
+      { id: 'budva', name: 'Budva', countryCode: 'ME' },
+    ],
+  },
+  {
+    code: 'MK',
+    name: 'North Macedonia',
+    cities: [
+      { id: 'skopje', name: 'Skopje', countryCode: 'MK' },
+    ],
+  },
+  {
+    code: 'AL',
+    name: 'Albania',
+    cities: [
+      { id: 'tirana', name: 'Tirana', countryCode: 'AL' },
+      { id: 'durres', name: 'Durres', countryCode: 'AL' },
+    ],
+  },
+  {
+    code: 'XK',
+    name: 'Kosovo',
+    cities: [
+      { id: 'pristina', name: 'Pristina', countryCode: 'XK' },
+    ],
+  },
+  {
+    code: 'UA',
+    name: 'Ukraine',
+    cities: [
+      { id: 'kyiv', name: 'Kyiv', countryCode: 'UA' },
+      { id: 'lviv', name: 'Lviv', countryCode: 'UA' },
+      { id: 'odesa', name: 'Odesa', countryCode: 'UA' },
+      { id: 'kharkiv', name: 'Kharkiv', countryCode: 'UA' },
+    ],
+  },
+  {
+    code: 'MD',
+    name: 'Moldova',
+    cities: [
+      { id: 'chisinau', name: 'Chisinau', countryCode: 'MD' },
     ],
   },
   {
@@ -235,6 +358,67 @@ export const TARGET_COUNTRIES: Country[] = [
     ],
   },
   {
+    code: 'FI',
+    name: 'Finland',
+    cities: [
+      { id: 'helsinki', name: 'Helsinki', countryCode: 'FI' },
+      { id: 'tampere', name: 'Tampere', countryCode: 'FI' },
+      { id: 'turku', name: 'Turku', countryCode: 'FI' },
+    ],
+  },
+  {
+    code: 'IS',
+    name: 'Iceland',
+    cities: [
+      { id: 'reykjavik', name: 'Reykjavik', countryCode: 'IS' },
+    ],
+  },
+  {
+    code: 'LT',
+    name: 'Lithuania',
+    cities: [
+      { id: 'vilnius', name: 'Vilnius', countryCode: 'LT' },
+      { id: 'kaunas', name: 'Kaunas', countryCode: 'LT' },
+    ],
+  },
+  {
+    code: 'LV',
+    name: 'Latvia',
+    cities: [
+      { id: 'riga', name: 'Riga', countryCode: 'LV' },
+    ],
+  },
+  {
+    code: 'EE',
+    name: 'Estonia',
+    cities: [
+      { id: 'tallinn', name: 'Tallinn', countryCode: 'EE' },
+    ],
+  },
+  {
+    code: 'LU',
+    name: 'Luxembourg',
+    cities: [
+      { id: 'luxembourg-city', name: 'Luxembourg City', countryCode: 'LU' },
+    ],
+  },
+  {
+    code: 'MT',
+    name: 'Malta',
+    cities: [
+      { id: 'valletta', name: 'Valletta', countryCode: 'MT' },
+    ],
+  },
+  {
+    code: 'CY',
+    name: 'Cyprus',
+    cities: [
+      { id: 'nicosia', name: 'Nicosia', countryCode: 'CY' },
+      { id: 'limassol', name: 'Limassol', countryCode: 'CY' },
+    ],
+  },
+  // --- Middle East ---
+  {
     code: 'AE',
     name: 'United Arab Emirates',
     cities: [
@@ -244,50 +428,185 @@ export const TARGET_COUNTRIES: Country[] = [
     ],
   },
   {
-    code: 'RS',
-    name: 'Serbia',
+    code: 'LB',
+    name: 'Lebanon',
     cities: [
-      { id: 'belgrade', name: 'Belgrade', countryCode: 'RS' },
-      { id: 'novi-sad', name: 'Novi Sad', countryCode: 'RS' },
-      { id: 'nis', name: 'Niš', countryCode: 'RS' },
+      { id: 'beirut', name: 'Beirut', countryCode: 'LB' },
+      { id: 'tripoli-lb', name: 'Tripoli', countryCode: 'LB' },
     ],
   },
   {
-    code: 'BE',
-    name: 'Belgium',
+    code: 'IR',
+    name: 'Iran',
     cities: [
-      { id: 'brussels', name: 'Brussels', countryCode: 'BE' },
-      { id: 'antwerp', name: 'Antwerp', countryCode: 'BE' },
-      { id: 'ghent', name: 'Ghent', countryCode: 'BE' },
+      { id: 'tehran', name: 'Tehran', countryCode: 'IR' },
+      { id: 'isfahan', name: 'Isfahan', countryCode: 'IR' },
+      { id: 'shiraz', name: 'Shiraz', countryCode: 'IR' },
+      { id: 'tabriz', name: 'Tabriz', countryCode: 'IR' },
+      { id: 'mashhad', name: 'Mashhad', countryCode: 'IR' },
+    ],
+  },
+  // --- Asia ---
+  {
+    code: 'IN',
+    name: 'India',
+    cities: [
+      { id: 'mumbai', name: 'Mumbai', countryCode: 'IN' },
+      { id: 'delhi', name: 'Delhi', countryCode: 'IN' },
+      { id: 'bangalore', name: 'Bangalore', countryCode: 'IN' },
+      { id: 'hyderabad', name: 'Hyderabad', countryCode: 'IN' },
+      { id: 'chennai', name: 'Chennai', countryCode: 'IN' },
+      { id: 'kolkata', name: 'Kolkata', countryCode: 'IN' },
+      { id: 'pune', name: 'Pune', countryCode: 'IN' },
+      { id: 'ahmedabad', name: 'Ahmedabad', countryCode: 'IN' },
     ],
   },
   {
-    code: 'AT',
-    name: 'Austria',
+    code: 'PH',
+    name: 'Philippines',
     cities: [
-      { id: 'vienna', name: 'Vienna', countryCode: 'AT' },
-      { id: 'salzburg', name: 'Salzburg', countryCode: 'AT' },
-      { id: 'graz', name: 'Graz', countryCode: 'AT' },
-      { id: 'innsbruck', name: 'Innsbruck', countryCode: 'AT' },
+      { id: 'manila', name: 'Manila', countryCode: 'PH' },
+      { id: 'cebu', name: 'Cebu', countryCode: 'PH' },
+      { id: 'davao', name: 'Davao', countryCode: 'PH' },
+      { id: 'quezon-city', name: 'Quezon City', countryCode: 'PH' },
+      { id: 'makati', name: 'Makati', countryCode: 'PH' },
     ],
   },
   {
-    code: 'BA',
-    name: 'Bosnia and Herzegovina',
+    code: 'TH',
+    name: 'Thailand',
     cities: [
-      { id: 'sarajevo', name: 'Sarajevo', countryCode: 'BA' },
-      { id: 'banja-luka', name: 'Banja Luka', countryCode: 'BA' },
-      { id: 'mostar', name: 'Mostar', countryCode: 'BA' },
+      { id: 'bangkok', name: 'Bangkok', countryCode: 'TH' },
+      { id: 'chiang-mai', name: 'Chiang Mai', countryCode: 'TH' },
+      { id: 'phuket', name: 'Phuket', countryCode: 'TH' },
+      { id: 'pattaya', name: 'Pattaya', countryCode: 'TH' },
     ],
   },
   {
-    code: 'UA',
-    name: 'Ukraine',
+    code: 'VN',
+    name: 'Vietnam',
     cities: [
-      { id: 'kyiv', name: 'Kyiv', countryCode: 'UA' },
-      { id: 'lviv', name: 'Lviv', countryCode: 'UA' },
-      { id: 'odesa', name: 'Odesa', countryCode: 'UA' },
-      { id: 'kharkiv', name: 'Kharkiv', countryCode: 'UA' },
+      { id: 'ho-chi-minh-city', name: 'Ho Chi Minh City', countryCode: 'VN' },
+      { id: 'hanoi', name: 'Hanoi', countryCode: 'VN' },
+      { id: 'da-nang', name: 'Da Nang', countryCode: 'VN' },
+    ],
+  },
+  {
+    code: 'KR',
+    name: 'South Korea',
+    cities: [
+      { id: 'seoul', name: 'Seoul', countryCode: 'KR' },
+      { id: 'busan', name: 'Busan', countryCode: 'KR' },
+      { id: 'incheon', name: 'Incheon', countryCode: 'KR' },
+    ],
+  },
+  // --- South America ---
+  {
+    code: 'BR',
+    name: 'Brazil',
+    cities: [
+      { id: 'sao-paulo', name: 'Sao Paulo', countryCode: 'BR' },
+      { id: 'rio-de-janeiro', name: 'Rio de Janeiro', countryCode: 'BR' },
+      { id: 'brasilia', name: 'Brasilia', countryCode: 'BR' },
+      { id: 'salvador', name: 'Salvador', countryCode: 'BR' },
+      { id: 'fortaleza', name: 'Fortaleza', countryCode: 'BR' },
+      { id: 'belo-horizonte', name: 'Belo Horizonte', countryCode: 'BR' },
+    ],
+  },
+  {
+    code: 'AR',
+    name: 'Argentina',
+    cities: [
+      { id: 'buenos-aires', name: 'Buenos Aires', countryCode: 'AR' },
+      { id: 'cordoba', name: 'Cordoba', countryCode: 'AR' },
+      { id: 'rosario', name: 'Rosario', countryCode: 'AR' },
+      { id: 'mendoza', name: 'Mendoza', countryCode: 'AR' },
+      { id: 'la-plata', name: 'La Plata', countryCode: 'AR' },
+    ],
+  },
+  {
+    code: 'CL',
+    name: 'Chile',
+    cities: [
+      { id: 'santiago', name: 'Santiago', countryCode: 'CL' },
+      { id: 'valparaiso', name: 'Valparaiso', countryCode: 'CL' },
+      { id: 'concepcion', name: 'Concepcion', countryCode: 'CL' },
+      { id: 'la-serena', name: 'La Serena', countryCode: 'CL' },
+    ],
+  },
+  {
+    code: 'CO',
+    name: 'Colombia',
+    cities: [
+      { id: 'bogota', name: 'Bogota', countryCode: 'CO' },
+      { id: 'medellin', name: 'Medellin', countryCode: 'CO' },
+      { id: 'cali', name: 'Cali', countryCode: 'CO' },
+      { id: 'cartagena', name: 'Cartagena', countryCode: 'CO' },
+    ],
+  },
+  {
+    code: 'PE',
+    name: 'Peru',
+    cities: [
+      { id: 'lima', name: 'Lima', countryCode: 'PE' },
+      { id: 'cusco', name: 'Cusco', countryCode: 'PE' },
+      { id: 'arequipa', name: 'Arequipa', countryCode: 'PE' },
+    ],
+  },
+  {
+    code: 'EC',
+    name: 'Ecuador',
+    cities: [
+      { id: 'quito', name: 'Quito', countryCode: 'EC' },
+      { id: 'guayaquil', name: 'Guayaquil', countryCode: 'EC' },
+    ],
+  },
+  {
+    code: 'VE',
+    name: 'Venezuela',
+    cities: [
+      { id: 'caracas', name: 'Caracas', countryCode: 'VE' },
+      { id: 'maracaibo', name: 'Maracaibo', countryCode: 'VE' },
+    ],
+  },
+  {
+    code: 'UY',
+    name: 'Uruguay',
+    cities: [
+      { id: 'montevideo', name: 'Montevideo', countryCode: 'UY' },
+    ],
+  },
+  {
+    code: 'PY',
+    name: 'Paraguay',
+    cities: [
+      { id: 'asuncion', name: 'Asuncion', countryCode: 'PY' },
+    ],
+  },
+  {
+    code: 'BO',
+    name: 'Bolivia',
+    cities: [
+      { id: 'la-paz', name: 'La Paz', countryCode: 'BO' },
+      { id: 'santa-cruz', name: 'Santa Cruz', countryCode: 'BO' },
+    ],
+  },
+  // --- Africa ---
+  {
+    code: 'CI',
+    name: 'Ivory Coast',
+    cities: [
+      { id: 'abidjan', name: 'Abidjan', countryCode: 'CI' },
+      { id: 'yamoussoukro', name: 'Yamoussoukro', countryCode: 'CI' },
+    ],
+  },
+  {
+    code: 'NG',
+    name: 'Nigeria',
+    cities: [
+      { id: 'lagos', name: 'Lagos', countryCode: 'NG' },
+      { id: 'abuja', name: 'Abuja', countryCode: 'NG' },
+      { id: 'port-harcourt', name: 'Port Harcourt', countryCode: 'NG' },
     ],
   },
 ];
