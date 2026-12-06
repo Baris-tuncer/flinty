@@ -321,14 +321,12 @@ export default function DiscoverScreen() {
               color={hasActiveFilters ? Colors.white : Colors.accent}
               strokeWidth={1.5}
             />
-            {activeFilterCount > 0 && (
-              <Text style={[
-                styles.filterButtonText,
-                hasActiveFilters && styles.filterButtonTextActive,
-              ]}>
-                {activeFilterCount}
-              </Text>
-            )}
+            <Text style={[
+              styles.filterButtonText,
+              hasActiveFilters && styles.filterButtonTextActive,
+            ]}>
+              {activeFilterCount > 0 ? `${t('discover.filterButton')} (${activeFilterCount})` : t('discover.filterButton')}
+            </Text>
           </TouchableOpacity>
         </View>
         <NotificationBell />
