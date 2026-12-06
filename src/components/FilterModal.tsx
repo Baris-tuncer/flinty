@@ -60,6 +60,7 @@ export function FilterModal({
   const [searchCity, setSearchCity] = useState(initialFilters.searchCity);
   const [searchCityName, setSearchCityName] = useState(initialFilters.searchCityName);
   const [showLocationPicker, setShowLocationPicker] = useState(false);
+  const [expandedCountry, setExpandedCountry] = useState<string | null>(null);
   const [showGenderPicker, setShowGenderPicker] = useState(true);
   const [showOrientationPicker, setShowOrientationPicker] = useState(true);
 
@@ -73,6 +74,7 @@ export function FilterModal({
       setSearchCity(initialFilters.searchCity);
       setSearchCityName(initialFilters.searchCityName);
       setShowLocationPicker(false);
+      setExpandedCountry(null);
       setShowGenderPicker(true);
       setShowOrientationPicker(true);
     }
@@ -200,6 +202,8 @@ export function FilterModal({
   const renderLocationPicker = () => {
     if (!showLocationPicker) return null;
 
+    const isExpanded = (code: string) => expandedCountry === code;
+
     return (
       <View style={styles.locationPickerContainer}>
         {TARGET_COUNTRIES.map((country) => (
@@ -207,49 +211,80 @@ export function FilterModal({
             <TouchableOpacity
               style={[
                 styles.locationItem,
-                searchCountry === country.code && !searchCity && styles.locationItemSelected,
+                searchCountry === country.code && styles.locationItemSelected,
               ]}
               onPress={() => {
-                setSearchCountry(country.code);
-                setSearchCity('');
-                setSearchCityName('');
+                setExpandedCountry(isExpanded(country.code) ? null : country.code);
               }}
             >
-              <Text style={[
-                styles.locationItemText,
-                searchCountry === country.code && !searchCity && styles.locationItemTextSelected,
-              ]}>
-                {t(`countries.${country.code}`, { defaultValue: country.name })} ({t('discover.filterAll')})
-              </Text>
-              {searchCountry === country.code && !searchCity && (
+              <View style={styles.locationItemLeft}>
+                {isExpanded(country.code) ? (
+                  <ChevronDown size={14} color={Colors.textTertiary} strokeWidth={1.5} />
+                ) : (
+                  <ChevronRight size={14} color={Colors.textTertiary} strokeWidth={1.5} />
+                )}
+                <Text style={[
+                  styles.locationItemText,
+                  searchCountry === country.code && styles.locationItemTextSelected,
+                ]}>
+                  {t(`countries.${country.code}`, { defaultValue: country.name })}
+                </Text>
+              </View>
+              {searchCountry === country.code && (
                 <Check size={16} color={Colors.accent} strokeWidth={2} />
               )}
             </TouchableOpacity>
-            {country.cities.map((city) => (
-              <TouchableOpacity
-                key={city.id}
-                style={[
-                  styles.locationItem,
-                  styles.locationCityItem,
-                  searchCity === city.id && styles.locationItemSelected,
-                ]}
-                onPress={() => {
-                  setSearchCountry(country.code);
-                  setSearchCity(city.id);
-                  setSearchCityName(city.name);
-                }}
-              >
-                <Text style={[
-                  styles.locationItemText,
-                  searchCity === city.id && styles.locationItemTextSelected,
-                ]}>
-                  {city.name}
-                </Text>
-                {searchCity === city.id && (
-                  <Check size={16} color={Colors.accent} strokeWidth={2} />
-                )}
-              </TouchableOpacity>
-            ))}
+            {isExpanded(country.code) && (
+              <>
+                <TouchableOpacity
+                  style={[
+                    styles.locationItem,
+                    styles.locationCityItem,
+                    searchCountry === country.code && !searchCity && styles.locationItemSelected,
+                  ]}
+                  onPress={() => {
+                    setSearchCountry(country.code);
+                    setSearchCity('');
+                    setSearchCityName('');
+                  }}
+                >
+                  <Text style={[
+                    styles.locationItemText,
+                    searchCountry === country.code && !searchCity && styles.locationItemTextSelected,
+                  ]}>
+                    {t('discover.allCities')}
+                  </Text>
+                  {searchCountry === country.code && !searchCity && (
+                    <Check size={16} color={Colors.accent} strokeWidth={2} />
+                  )}
+                </TouchableOpacity>
+                {country.cities.map((city) => (
+                  <TouchableOpacity
+                    key={city.id}
+                    style={[
+                      styles.locationItem,
+                      styles.locationCityItem,
+                      searchCity === city.id && styles.locationItemSelected,
+                    ]}
+                    onPress={() => {
+                      setSearchCountry(country.code);
+                      setSearchCity(city.id);
+                      setSearchCityName(city.name);
+                    }}
+                  >
+                    <Text style={[
+                      styles.locationItemText,
+                      searchCity === city.id && styles.locationItemTextSelected,
+                    ]}>
+                      {city.name}
+                    </Text>
+                    {searchCity === city.id && (
+                      <Check size={16} color={Colors.accent} strokeWidth={2} />
+                    )}
+                  </TouchableOpacity>
+                ))}
+              </>
+            )}
           </View>
         ))}
       </View>
@@ -613,6 +648,11 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.md,
     borderBottomWidth: 1,
     borderBottomColor: Colors.border,
+  },
+  locationItemLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.sm,
   },
   locationCityItem: {
     paddingLeft: Spacing.xl,
