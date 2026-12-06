@@ -309,6 +309,16 @@ export default function SettingsScreen() {
           onPress={() => router.push('/legal/terms' as any)}
         />
         <SettingsRow
+          icon={<FileText size={20} color={Colors.textSecondary} strokeWidth={1.5} />}
+          label={t('legal.communityGuidelines')}
+          onPress={() => router.push('/legal/community-guidelines' as any)}
+        />
+        <SettingsRow
+          icon={<FileText size={20} color={Colors.textSecondary} strokeWidth={1.5} />}
+          label={t('legal.safetyTips')}
+          onPress={() => router.push('/legal/safety-tips' as any)}
+        />
+        <SettingsRow
           icon={<MessageCircle size={20} color={Colors.textSecondary} strokeWidth={1.5} />}
           label={t('profile.reportProblem')}
           onPress={() => {
