@@ -443,56 +443,7 @@ export default function OnboardingScreen() {
 
         {step === 3 && (
           <View style={styles.form}>
-            {!isEditing && (
-              <View style={styles.referralSection}>
-                <Text style={styles.referralLabel}>{t('referral.enterCode')}</Text>
-                <View style={styles.referralRow}>
-                  <Input
-                    placeholder={t('referral.enterCodePlaceholder')}
-                    value={referralCodeInput}
-                    onChangeText={(text: string) => {
-                      setReferralCodeInput(text.toUpperCase());
-                      setReferralError('');
-                    }}
-                    autoCapitalize="characters"
-                    maxLength={8}
-                    editable={!referralApplied}
-                    style={styles.referralInput}
-                  />
-                  {!referralApplied && (
-                    <Button
-                      title={t('referral.apply')}
-                      onPress={async () => {
-                        if (!referralCodeInput.trim()) return;
-                        const result = await applyReferralCode(referralCodeInput);
-                        if (result.success) {
-                          setReferralApplied(true);
-                          setReferralError('');
-                        } else {
-                          const errorKey = result.error === 'invalid_code'
-                            ? 'referral.invalidCode'
-                            : result.error === 'self_referral'
-                            ? 'referral.selfReferral'
-                            : result.error === 'already_referred'
-                            ? 'referral.alreadyReferred'
-                            : 'common.error';
-                          setReferralError(t(errorKey));
-                        }
-                      }}
-                      variant="outline"
-                      loading={applyingCode}
-                      disabled={!referralCodeInput.trim()}
-                    />
-                  )}
-                </View>
-                {referralApplied && (
-                  <Text style={styles.referralSuccess}>{t('referral.applied')}</Text>
-                )}
-                {referralError !== '' && (
-                  <Text style={styles.referralErrorText}>{referralError}</Text>
-                )}
-              </View>
-            )}
+            {/* Referral disabled for now — will be re-enabled with RevenueCat promo integration */}
 
             <View style={styles.consentSection}>
               <Checkbox

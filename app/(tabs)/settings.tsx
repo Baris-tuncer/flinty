@@ -324,11 +324,14 @@ export default function SettingsScreen() {
           label={t('profile.changePassword')}
           onPress={handleChangePasswordOpen}
         />
+        {/* Referral disabled for now — will be re-enabled with RevenueCat promo integration */}
+        {false && (
         <SettingsRow
           icon={<Gift size={20} color={Colors.accent} strokeWidth={1.5} />}
           label={t('referral.title')}
           onPress={() => setShowReferral(true)}
         />
+        )}
         <SettingsRow
           icon={<Crown size={20} color={Colors.textSecondary} strokeWidth={1.5} />}
           label={t('profile.subscription')}
@@ -623,6 +626,24 @@ export default function SettingsScreen() {
               variant="ghost"
               loading={subLoading}
             />
+
+            <View style={styles.premiumTerms}>
+              <Text style={styles.premiumTermsText}>
+                {t('premium.trialTerms')}
+              </Text>
+              <Text style={styles.premiumTermsText}>
+                {t('premium.subscriptionTerms')}
+              </Text>
+              <View style={styles.premiumTermsLinks}>
+                <TouchableOpacity onPress={() => { setShowPremium(false); router.push('/legal/terms' as any); }}>
+                  <Text style={styles.premiumTermsLink}>{t('legal.terms')}</Text>
+                </TouchableOpacity>
+                <Text style={styles.premiumTermsText}> · </Text>
+                <TouchableOpacity onPress={() => { setShowPremium(false); router.push('/legal/privacy-policy' as any); }}>
+                  <Text style={styles.premiumTermsLink}>{t('legal.privacyPolicy')}</Text>
+                </TouchableOpacity>
+              </View>
+            </View>
           </View>
         </SafeAreaView>
       </Modal>
@@ -794,6 +815,27 @@ const styles = StyleSheet.create({
     color: Colors.textTertiary,
     textAlign: 'center',
     lineHeight: 20,
+  },
+  premiumTerms: {
+    marginTop: Spacing.lg,
+    gap: Spacing.sm,
+  },
+  premiumTermsText: {
+    fontSize: 11,
+    color: Colors.textTertiary,
+    textAlign: 'center',
+    lineHeight: 16,
+  },
+  premiumTermsLinks: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: Spacing.xs,
+  },
+  premiumTermsLink: {
+    fontSize: 11,
+    color: Colors.accent,
+    textAlign: 'center',
   },
   // Referral Modal
   referralContent: {

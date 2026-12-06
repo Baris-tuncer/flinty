@@ -338,6 +338,9 @@
       "priorityPlacement": "Priority in discovery feed"
     },
     "restore": "Restore Purchases",
-    "packagesLoading": "Subscription packages loading..."
+    "packagesLoading": "Subscription packages loading...",
+    "subscriptionTerms": "Payment will be charged to your App Store account. Subscription auto-renews unless cancelled at least 24 hours before the end of the current period. Cancel anytime in Settings > Apple ID > Subscriptions.",
+    "trialTerms": "Start your 7-day free trial. No charge during trial period.",
+    "termsAndPrivacy": "By subscribing, you agree to our Terms of Service and Privacy Policy."
   }
 }

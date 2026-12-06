@@ -35,35 +35,32 @@ export function useSubscription() {
       }
 
       const customerInfo = await Purchases.getCustomerInfo();
-      checkPremiumStatus(customerInfo);
+      await checkPremiumStatus(customerInfo);
     } catch {
       // RevenueCat not configured yet
     }
   };
 
-  const checkPremiumStatus = (info: CustomerInfo) => {
+  const syncPremiumToDb = async (premium: boolean) => {
+    if (!user?.id) return;
+    await supabase
+      .from('profiles')
+      .update({ is_premium: premium })
+      .eq('id', user.id);
+    await refreshProfile();
+  };
+
+  const checkPremiumStatus = async (info: CustomerInfo) => {
     const premium = info.entitlements.active['premium'] !== undefined;
     setIsPremium(premium);
+    await syncPremiumToDb(premium);
   };
 
   const purchasePackage = async (pkg: PurchasesPackage) => {
     setLoading(true);
     try {
       const { customerInfo } = await Purchases.purchasePackage(pkg);
-      checkPremiumStatus(customerInfo);
-
-      if (user?.id) {
-        await supabase
-          .from('profiles')
-          .update({
-            is_premium: true,
-            premium_expires_at: new Date(
-              Date.now() + 30 * 24 * 60 * 60 * 1000
-            ).toISOString(),
-          })
-          .eq('id', user.id);
-        await refreshProfile();
-      }
+      await checkPremiumStatus(customerInfo);
     } catch {
       // Purchase cancelled or failed
     } finally {
@@ -75,7 +72,7 @@ export function useSubscription() {
     setLoading(true);
     try {
       const customerInfo = await Purchases.restorePurchases();
-      checkPremiumStatus(customerInfo);
+      await checkPremiumStatus(customerInfo);
     } catch {
       // Restore failed
     } finally {

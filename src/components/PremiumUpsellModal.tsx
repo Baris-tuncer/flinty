@@ -8,7 +8,7 @@ import {
   StyleSheet,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Crown, X, Heart, Eye, Send, Check } from 'lucide-react-native';
+import { Crown, X, Heart, Eye, Send, Check, ExternalLink } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import {
   Colors,
@@ -17,6 +17,7 @@ import {
   BorderRadius,
   Spacing,
 } from '../constants/theme';
+import { useRouter } from 'expo-router';
 import { useSubscription } from '../hooks/useSubscription';
 import { Button } from './Button';
 
@@ -49,6 +50,7 @@ export function PremiumUpsellModal({
   trigger,
 }: PremiumUpsellModalProps) {
   const { t } = useTranslation();
+  const router = useRouter();
   const { packages, loading, purchasePackage, restorePurchases } = useSubscription();
 
   return (
@@ -122,6 +124,24 @@ export function PremiumUpsellModal({
             variant="ghost"
             loading={loading}
           />
+
+          <View style={styles.termsSection}>
+            <Text style={styles.termsText}>
+              {t('premium.trialTerms')}
+            </Text>
+            <Text style={styles.termsText}>
+              {t('premium.subscriptionTerms')}
+            </Text>
+            <View style={styles.termsLinks}>
+              <TouchableOpacity onPress={() => { onClose(); router.push('/legal/terms' as any); }}>
+                <Text style={styles.termsLink}>{t('legal.terms')}</Text>
+              </TouchableOpacity>
+              <Text style={styles.termsText}> · </Text>
+              <TouchableOpacity onPress={() => { onClose(); router.push('/legal/privacy-policy' as any); }}>
+                <Text style={styles.termsLink}>{t('legal.privacyPolicy')}</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
         </ScrollView>
       </SafeAreaView>
     </Modal>
@@ -232,6 +252,28 @@ const styles = StyleSheet.create({
   noPackagesText: {
     fontSize: FontSize.sm,
     color: Colors.textTertiary,
+    textAlign: 'center',
+  },
+  termsSection: {
+    marginTop: Spacing.lg,
+    gap: Spacing.sm,
+    paddingHorizontal: Spacing.sm,
+  },
+  termsText: {
+    fontSize: 11,
+    color: Colors.textTertiary,
+    textAlign: 'center',
+    lineHeight: 16,
+  },
+  termsLinks: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: Spacing.xs,
+  },
+  termsLink: {
+    fontSize: 11,
+    color: Colors.accent,
     textAlign: 'center',
   },
 });

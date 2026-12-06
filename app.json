@@ -12,9 +12,11 @@
       "bundleIdentifier": "com.flinty.app",
       "usesAppleSignIn": true,
       "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
         "NSLocationWhenInUseUsageDescription": "Flinty uses your location to show profiles near you.",
         "NSCameraUsageDescription": "Flinty needs camera access for profile photos.",
-        "NSPhotoLibraryUsageDescription": "Flinty needs photo library access for profile photos."
+        "NSPhotoLibraryUsageDescription": "Flinty needs photo library access for profile photos.",
+        "NSMicrophoneUsageDescription": "Flinty needs microphone access for video messages."
       }
     },
     "android": {
