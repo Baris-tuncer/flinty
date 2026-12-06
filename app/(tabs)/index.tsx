@@ -296,13 +296,13 @@ export default function DiscoverScreen() {
     <SafeAreaView style={styles.container} edges={['top']}>
       <View style={styles.header}>
         <Text style={styles.title}>{t('discover.title')}</Text>
-        <View style={styles.headerRight}>
+        <View style={styles.headerActions}>
           <TouchableOpacity
             style={styles.locationButton}
             onPress={() => setShowLocationPicker(true)}
           >
             <MapPin size={16} color={Colors.accent} strokeWidth={1.5} />
-            <Text style={styles.locationText}>
+            <Text style={styles.locationText} numberOfLines={1}>
               {searchCityName || countryName}
             </Text>
             <ChevronDown
@@ -321,16 +321,17 @@ export default function DiscoverScreen() {
               color={hasActiveFilters ? Colors.white : Colors.accent}
               strokeWidth={1.5}
             />
-            <Text style={[
-              styles.filterButtonText,
-              hasActiveFilters && styles.filterButtonTextActive,
-            ]}>
-              {t('discover.filterButton')}
-              {activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
-            </Text>
+            {activeFilterCount > 0 && (
+              <Text style={[
+                styles.filterButtonText,
+                hasActiveFilters && styles.filterButtonTextActive,
+              ]}>
+                {activeFilterCount}
+              </Text>
+            )}
           </TouchableOpacity>
-          <NotificationBell />
         </View>
+        <NotificationBell />
       </View>
 
       {loading ? (
@@ -425,14 +426,18 @@ const styles = StyleSheet.create({
     fontWeight: FontWeight.bold,
     color: Colors.textPrimary,
   },
-  headerRight: {
+  headerActions: {
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'flex-end',
     gap: Spacing.sm,
+    marginHorizontal: Spacing.sm,
   },
   locationButton: {
     flexDirection: 'row',
     alignItems: 'center',
+    flexShrink: 1,
     gap: Spacing.xs,
     backgroundColor: Colors.surface,
     paddingHorizontal: Spacing.md,
@@ -466,6 +471,7 @@ const styles = StyleSheet.create({
     fontSize: FontSize.sm,
     color: Colors.accent,
     fontWeight: FontWeight.medium,
+    flexShrink: 1,
   },
   loadingContainer: {
     flex: 1,
