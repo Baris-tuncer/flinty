@@ -51,6 +51,7 @@ serve(async (_req) => {
     }
 
     const messages: ExpoPushMessage[] = [];
+    const notificationRows: { user_id: string; type: string; title: string; body: string; data: Record<string, unknown> }[] = [];
 
     for (const user of users) {
       const { data: viewCount } = await supabase.rpc("get_weekly_view_count", {
@@ -62,19 +63,33 @@ serve(async (_req) => {
         const title = TITLES[lang] ?? TITLES.en;
         const bodyTemplate = BODIES[lang] ?? BODIES.en;
         const body = bodyTemplate.replace("{{count}}", String(viewCount));
+        const data = { screen: "requests", tab: "viewers" };
 
         messages.push({
           to: user.expo_push_token,
           title,
           body,
-          data: { screen: "requests", tab: "viewers" },
+          data,
           sound: "default",
           priority: "high",
+        });
+
+        notificationRows.push({
+          user_id: user.id,
+          type: "weekly_views",
+          title,
+          body,
+          data,
         });
       }
     }
 
-    // Send in batches
+    // Store in notifications table
+    if (notificationRows.length > 0) {
+      await supabase.from("notifications").insert(notificationRows);
+    }
+
+    // Send push notifications in batches
     let sent = 0;
     for (let i = 0; i < messages.length; i += BATCH_SIZE) {
       const batch = messages.slice(i, i + BATCH_SIZE);

@@ -101,7 +101,7 @@ export default function SettingsScreen() {
   const [showPremium, setShowPremium] = useState(false);
   const [showReferral, setShowReferral] = useState(false);
   const [deleting, setDeleting] = useState(false);
-  const [notificationsEnabled, setNotificationsEnabled] = useState(false);
+  const [notificationsEnabled, setNotificationsEnabled] = useState<boolean | null>(null);
   const [showChangePassword, setShowChangePassword] = useState(false);
   const [changePasswordStep, setChangePasswordStep] = useState<1 | 2>(1);
   const [cpOtp, setCpOtp] = useState('');
@@ -312,12 +312,14 @@ export default function SettingsScreen() {
             <Bell size={20} color={Colors.textSecondary} strokeWidth={1.5} />
             <Text style={styles.settingsRowLabel}>{t('profile.notifications')}</Text>
           </View>
-          <Switch
-            value={notificationsEnabled}
-            onValueChange={handleToggleNotifications}
-            trackColor={{ false: Colors.border, true: Colors.accent }}
-            thumbColor={Colors.white}
-          />
+          {notificationsEnabled !== null && (
+            <Switch
+              value={notificationsEnabled}
+              onValueChange={handleToggleNotifications}
+              trackColor={{ false: Colors.border, true: Colors.accent }}
+              thumbColor={Colors.white}
+            />
+          )}
         </View>
         <SettingsRow
           icon={<Lock size={20} color={Colors.textSecondary} strokeWidth={1.5} />}

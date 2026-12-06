@@ -95,6 +95,15 @@
     "applyFilters": "Apply Filters",
     "resetFilters": "Reset"
   },
+  "notifications": {
+    "title": "Notifications",
+    "empty": "No notifications yet",
+    "emptySubtitle": "When you get likes, matches, and messages, they'll show up here.",
+    "justNow": "Just now",
+    "minutesAgo": "{{count}}m ago",
+    "hoursAgo": "{{count}}h ago",
+    "daysAgo": "{{count}}d ago"
+  },
   "referral": {
     "title": "Invite Friends",
     "subtitle": "Both you and your friend get 7 days of free Premium!",

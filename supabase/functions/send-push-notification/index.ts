@@ -100,6 +100,15 @@ serve(async (req) => {
         });
     }
 
+    // Store notification in DB for in-app notification center
+    await supabase.from("notifications").insert({
+      user_id: recipientId,
+      type,
+      title,
+      body,
+      data,
+    });
+
     const { data: recipient } = await supabase
       .from("profiles")
       .select("expo_push_token")

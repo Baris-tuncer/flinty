@@ -383,6 +383,9 @@ verify_jwt = false
 [functions.support]
 verify_jwt = false
 
+[functions.send-welcome-notification]
+verify_jwt = false
+
 [edge_runtime]
 enabled = true
 # Supported request policies: `oneshot`, `per_worker`.

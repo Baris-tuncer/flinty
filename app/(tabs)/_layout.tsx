@@ -1,19 +1,55 @@
-import { Tabs } from 'expo-router';
+import React from 'react';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { Tabs, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Compass, Heart, MessageCircle, User, Settings } from 'lucide-react-native';
-import { Colors } from '../../src/constants/theme';
+import { Compass, Heart, MessageCircle, User, Settings, Bell } from 'lucide-react-native';
+import { Colors, FontSize, FontWeight, Spacing } from '../../src/constants/theme';
 import { usePushNotifications } from '../../src/hooks/usePushNotifications';
 import { UnreadProvider, useUnread } from '../../src/contexts/UnreadContext';
+import { useNotifications } from '../../src/hooks/useNotifications';
+
+function NotificationBell() {
+  const router = useRouter();
+  const { unreadCount } = useNotifications();
+
+  return (
+    <TouchableOpacity
+      onPress={() => router.push('/notifications' as any)}
+      hitSlop={8}
+      style={styles.bellContainer}
+    >
+      <Bell size={22} color={Colors.textPrimary} strokeWidth={1.5} />
+      {unreadCount > 0 && (
+        <View style={styles.badge}>
+          <Text style={styles.badgeText}>
+            {unreadCount > 99 ? '99+' : unreadCount}
+          </Text>
+        </View>
+      )}
+    </TouchableOpacity>
+  );
+}
 
 function TabLayoutInner() {
   const { t } = useTranslation();
   const { unreadMessages, pendingRequests, pendingLikes } = useUnread();
   usePushNotifications();
 
+  const headerRight = () => <NotificationBell />;
+
   return (
     <Tabs
       screenOptions={{
-        headerShown: false,
+        headerShown: true,
+        headerStyle: { backgroundColor: Colors.background },
+        headerShadowVisible: false,
+        headerTitleStyle: {
+          fontSize: FontSize.xl,
+          fontWeight: FontWeight.bold as any,
+          color: Colors.textPrimary,
+        },
+        headerRight,
+        headerRightContainerStyle: { paddingRight: Spacing.lg },
         tabBarActiveTintColor: Colors.accent,
         tabBarInactiveTintColor: Colors.textTertiary,
         tabBarStyle: {
@@ -90,3 +126,26 @@ export default function TabLayout() {
     </UnreadProvider>
   );
 }
+
+const styles = StyleSheet.create({
+  bellContainer: {
+    position: 'relative',
+  },
+  badge: {
+    position: 'absolute',
+    top: -4,
+    right: -6,
+    backgroundColor: Colors.accent,
+    borderRadius: 9,
+    minWidth: 18,
+    height: 18,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 4,
+  },
+  badgeText: {
+    color: '#fff',
+    fontSize: 10,
+    fontWeight: FontWeight.bold,
+  },
+});

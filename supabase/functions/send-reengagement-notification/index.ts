@@ -58,20 +58,38 @@ serve(async (_req) => {
     }
 
     const messages: ExpoPushMessage[] = [];
+    const notificationRows: { user_id: string; type: string; title: string; body: string; data: Record<string, unknown> }[] = [];
 
     for (const user of users) {
       const lang = user.interface_language || "en";
+      const title = TITLES[lang] ?? TITLES.en;
+      const body = BODIES[lang] ?? BODIES.en;
+      const data = { screen: "discover" };
+
       messages.push({
         to: user.expo_push_token,
-        title: TITLES[lang] ?? TITLES.en,
-        body: BODIES[lang] ?? BODIES.en,
-        data: { screen: "discover" },
+        title,
+        body,
+        data,
         sound: "default",
         priority: "high",
       });
+
+      notificationRows.push({
+        user_id: user.id,
+        type: "reengagement",
+        title,
+        body,
+        data,
+      });
     }
 
-    // Send in batches
+    // Store in notifications table
+    if (notificationRows.length > 0) {
+      await supabase.from("notifications").insert(notificationRows);
+    }
+
+    // Send push notifications in batches
     let sent = 0;
     for (let i = 0; i < messages.length; i += BATCH_SIZE) {
       const batch = messages.slice(i, i + BATCH_SIZE);

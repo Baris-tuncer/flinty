@@ -311,6 +311,15 @@
       "resourcesBody": "Acil bir durumda her zaman önce yerel acil servislerinize başvurun.\n\nAcil yardım numaraları:\n- Türkiye ve AB: 112\n- Amerika Birleşik Devletleri: 911\n- Birleşik Krallık: 999\n\nDestek kaynakları:\n- Ulusal Aile İçi Şiddet Hattı (ABD): 1-800-799-7233\n- RAINN Cinsel Saldırı Hattı (ABD): 1-800-656-4673\n- ALO 183 Sosyal Destek Hattı (Türkiye)\n- Siber Zorbalık Hattı (Türkiye): 182\n- Women's Aid (Birleşik Krallık): 0808 2000 247\n- Avrupa Acil Yardım Numarası: 112\n\nFlinty destek:\n- Güvenlik endişeleri: safety@flinty.app\n- Genel destek: support@flinty.app\n\nYalnız değilsiniz. Yardım her zaman mevcut ve yardım istemek güçlülük göstergesidir, zayıflık değil."
     }
   },
+  "notifications": {
+    "title": "Bildirimler",
+    "empty": "Henuz bildiriminiz yok",
+    "emptySubtitle": "Begeni, eslesme ve mesaj aldiginizda burada gorunecek.",
+    "justNow": "Az once",
+    "minutesAgo": "{{count}} dk once",
+    "hoursAgo": "{{count}} saat once",
+    "daysAgo": "{{count}} gun once"
+  },
   "common": {
     "loading": "Yukleniyor...",
     "error": "Bir seyler yanlis gitti",

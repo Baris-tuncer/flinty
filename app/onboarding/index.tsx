@@ -265,6 +265,12 @@ export default function OnboardingScreen() {
           await completeReferral();
         }
         await refreshProfile();
+
+        // Send welcome notification (fire-and-forget)
+        supabase.functions.invoke('send-welcome-notification', {
+          body: { user_id: user!.id },
+        });
+
         router.replace('/(tabs)');
       }
     } catch {

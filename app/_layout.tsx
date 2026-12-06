@@ -78,6 +78,12 @@ function RootLayoutNav() {
           }}
         />
         <Stack.Screen
+          name="notifications"
+          options={{
+            animation: 'slide_from_right',
+          }}
+        />
+        <Stack.Screen
           name="admin/index"
           options={{
             animation: 'slide_from_right',

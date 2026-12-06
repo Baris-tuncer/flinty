@@ -28,6 +28,7 @@ import { PremiumUpsellModal } from './PremiumUpsellModal';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
 import { useProfileViews } from '../hooks/useProfileViews';
+import { sendPushNotification } from '../hooks/usePushNotifications';
 
 const SCREEN_WIDTH = Dimensions.get('window').width;
 
@@ -97,6 +98,11 @@ export function ProfileDetailModal({
           .from('profiles')
           .update({ daily_requests_sent: myProfile.daily_requests_sent + 1 })
           .eq('id', user.id);
+
+        sendPushNotification('match_request', {
+          sender_id: user.id,
+          receiver_id: profile.id,
+        });
 
         setRequestSent(true);
         onRequestSent?.();
