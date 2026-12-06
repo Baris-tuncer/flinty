@@ -10,6 +10,7 @@ export const GENDER_OPTIONS = [
   { value: 'bigender', label: 'Bigender' },
   { value: 'two_spirit', label: 'Two-Spirit' },
   { value: 'crossdresser', label: 'Crossdresser' },
+  { value: 'femboy', label: 'Femboy' },
   { value: 'intersex', label: 'Intersex' },
   { value: 'androgynous', label: 'Androgynous' },
   { value: 'pangender', label: 'Pangender' },
