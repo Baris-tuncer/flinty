@@ -1,6 +1,10 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useRef, forwardRef, useImperativeHandle } from 'react';
 import { StyleSheet, View, Platform } from 'react-native';
 import WebView, { type WebViewMessageEvent } from 'react-native-webview';
+
+export interface TurnstileRef {
+  reset: () => void;
+}
 
 interface TurnstileProps {
   siteKey: string;
@@ -50,41 +54,52 @@ const TURNSTILE_HTML = (siteKey: string) => `
 </html>
 `;
 
-export function Turnstile({ siteKey, onToken, onError }: TurnstileProps) {
-  const handleMessage = useCallback(
-    (event: WebViewMessageEvent) => {
-      try {
-        const data = JSON.parse(event.nativeEvent.data);
-        if (data.type === 'token') {
-          onToken(data.token);
-        } else if (data.type === 'error') {
-          onError?.();
+export const Turnstile = forwardRef<TurnstileRef, TurnstileProps>(
+  ({ siteKey, onToken, onError }, ref) => {
+    const webViewRef = useRef<any>(null);
+
+    useImperativeHandle(ref, () => ({
+      reset: () => {
+        webViewRef.current?.injectJavaScript('turnstile.reset(); true;');
+      },
+    }));
+
+    const handleMessage = useCallback(
+      (event: WebViewMessageEvent) => {
+        try {
+          const data = JSON.parse(event.nativeEvent.data);
+          if (data.type === 'token') {
+            onToken(data.token);
+          } else if (data.type === 'error') {
+            onError?.();
+          }
+        } catch {
+          // ignore parse errors
         }
-      } catch {
-        // ignore parse errors
-      }
-    },
-    [onToken, onError],
-  );
+      },
+      [onToken, onError],
+    );
 
-  if (Platform.OS === 'web') {
-    return null;
-  }
+    if (Platform.OS === 'web') {
+      return null;
+    }
 
-  return (
-    <View style={styles.container}>
-      <WebView
-        source={{ html: TURNSTILE_HTML(siteKey) }}
-        style={styles.webview}
-        scrollEnabled={false}
-        javaScriptEnabled
-        domStorageEnabled
-        originWhitelist={['*']}
-        onMessage={handleMessage}
-      />
-    </View>
-  );
-}
+    return (
+      <View style={styles.container}>
+        <WebView
+          ref={webViewRef}
+          source={{ html: TURNSTILE_HTML(siteKey) }}
+          style={styles.webview}
+          scrollEnabled={false}
+          javaScriptEnabled
+          domStorageEnabled
+          originWhitelist={['*']}
+          onMessage={handleMessage}
+        />
+      </View>
+    );
+  },
+);
 
 const styles = StyleSheet.create({
   container: {

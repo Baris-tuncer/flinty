@@ -693,7 +693,7 @@ export default function AdminMessagesScreen() {
                   Conversations ({conversations.length})
                 </Text>
               </View>
-            ) : null
+            ) : undefined
           }
           ListEmptyComponent={
             pendingRequests.length === 0 ? (
@@ -708,7 +708,7 @@ export default function AdminMessagesScreen() {
                   When real users message seed profiles, they will appear here.
                 </Text>
               </View>
-            ) : null
+            ) : undefined
           }
         />
       )}

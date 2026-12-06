@@ -27,7 +27,7 @@ import {
 } from '../../src/constants/theme';
 import { Button } from '../../src/components/Button';
 import { Input } from '../../src/components/Input';
-import { Turnstile } from '../../src/components/Turnstile';
+import { Turnstile, type TurnstileRef } from '../../src/components/Turnstile';
 import { supabase } from '../../src/lib/supabase';
 
 const TURNSTILE_SITE_KEY = process.env.EXPO_PUBLIC_TURNSTILE_SITE_KEY ?? '';
@@ -137,12 +137,18 @@ export default function LoginScreen() {
   const [rememberMe, setRememberMe] = useState(true);
 
   const [captchaToken, setCaptchaToken] = useState('');
+  const turnstileRef = useRef<TurnstileRef>(null);
 
   // Forgot password states
   const [forgotEmail, setForgotEmail] = useState('');
   const [forgotOtpCode, setForgotOtpCode] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+
+  const resetCaptcha = () => {
+    setCaptchaToken('');
+    turnstileRef.current?.reset();
+  };
 
   const handleAppleSignIn = async () => {
     try {
@@ -184,6 +190,7 @@ export default function LoginScreen() {
           password: password.trim(),
           options: { captchaToken: captchaToken || undefined },
         });
+        resetCaptcha();
         if (error) {
           Alert.alert(t('common.error'), error.message);
         } else {
@@ -197,6 +204,7 @@ export default function LoginScreen() {
         email: email.trim(),
         options: { captchaToken: captchaToken || undefined },
       });
+      resetCaptcha();
       if (error) {
         Alert.alert(t('common.error'), error.message);
       } else {
@@ -204,6 +212,7 @@ export default function LoginScreen() {
       }
     } catch {
       Alert.alert(t('common.error'));
+      resetCaptcha();
     } finally {
       setLoading(false);
     }
@@ -238,6 +247,7 @@ export default function LoginScreen() {
         email: forgotEmail.trim(),
         options: { captchaToken: captchaToken || undefined },
       });
+      resetCaptcha();
       if (error) {
         Alert.alert(t('common.error'), error.message);
       } else {
@@ -245,6 +255,7 @@ export default function LoginScreen() {
       }
     } catch {
       Alert.alert(t('common.error'));
+      resetCaptcha();
     } finally {
       setLoading(false);
     }
@@ -400,6 +411,7 @@ export default function LoginScreen() {
             </View>
             {TURNSTILE_SITE_KEY ? (
               <Turnstile
+                ref={turnstileRef}
                 siteKey={TURNSTILE_SITE_KEY}
                 onToken={setCaptchaToken}
               />
@@ -449,6 +461,7 @@ export default function LoginScreen() {
             />
             {TURNSTILE_SITE_KEY ? (
               <Turnstile
+                ref={turnstileRef}
                 siteKey={TURNSTILE_SITE_KEY}
                 onToken={setCaptchaToken}
               />
