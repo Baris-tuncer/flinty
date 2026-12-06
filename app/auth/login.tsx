@@ -27,7 +27,10 @@ import {
 } from '../../src/constants/theme';
 import { Button } from '../../src/components/Button';
 import { Input } from '../../src/components/Input';
+import { Turnstile } from '../../src/components/Turnstile';
 import { supabase } from '../../src/lib/supabase';
+
+const TURNSTILE_SITE_KEY = process.env.EXPO_PUBLIC_TURNSTILE_SITE_KEY ?? '';
 
 const FLINTY_LETTERS = [
   { char: 'F', color: '#E91E8C' },
@@ -133,6 +136,8 @@ export default function LoginScreen() {
   const [loading, setLoading] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
 
+  const [captchaToken, setCaptchaToken] = useState('');
+
   // Forgot password states
   const [forgotEmail, setForgotEmail] = useState('');
   const [forgotOtpCode, setForgotOtpCode] = useState('');
@@ -177,6 +182,7 @@ export default function LoginScreen() {
         const { error } = await supabase.auth.signInWithPassword({
           email: email.trim(),
           password: password.trim(),
+          options: { captchaToken: captchaToken || undefined },
         });
         if (error) {
           Alert.alert(t('common.error'), error.message);
@@ -189,6 +195,7 @@ export default function LoginScreen() {
 
       const { error } = await supabase.auth.signInWithOtp({
         email: email.trim(),
+        options: { captchaToken: captchaToken || undefined },
       });
       if (error) {
         Alert.alert(t('common.error'), error.message);
@@ -229,6 +236,7 @@ export default function LoginScreen() {
     try {
       const { error } = await supabase.auth.signInWithOtp({
         email: forgotEmail.trim(),
+        options: { captchaToken: captchaToken || undefined },
       });
       if (error) {
         Alert.alert(t('common.error'), error.message);
@@ -390,6 +398,12 @@ export default function LoginScreen() {
                 <Text style={styles.forgotPasswordText}>{t('auth.forgotPassword')}</Text>
               </TouchableOpacity>
             </View>
+            {TURNSTILE_SITE_KEY ? (
+              <Turnstile
+                siteKey={TURNSTILE_SITE_KEY}
+                onToken={setCaptchaToken}
+              />
+            ) : null}
             <Button
               title={t('common.next')}
               onPress={handleEmailSubmit}
@@ -433,6 +447,12 @@ export default function LoginScreen() {
               autoCapitalize="none"
               autoComplete="email"
             />
+            {TURNSTILE_SITE_KEY ? (
+              <Turnstile
+                siteKey={TURNSTILE_SITE_KEY}
+                onToken={setCaptchaToken}
+              />
+            ) : null}
             <Button
               title={t('auth.sendResetCode')}
               onPress={handleForgotSendCode}
