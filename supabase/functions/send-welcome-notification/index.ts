@@ -64,21 +64,28 @@ serve(async (req) => {
 
     // Send push notification if token exists
     if (profile.expo_push_token) {
-      await fetch(EXPO_PUSH_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          to: profile.expo_push_token,
-          title,
-          body,
-          data,
-          sound: "default",
-          priority: "high",
-        }),
-      });
+      try {
+        const pushResponse = await fetch(EXPO_PUSH_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            to: profile.expo_push_token,
+            title,
+            body,
+            data,
+            sound: "default",
+            priority: "high",
+          }),
+        });
+        if (!pushResponse.ok) {
+          console.error("Push notification failed:", await pushResponse.text());
+        }
+      } catch (pushError) {
+        console.error("Push notification error:", pushError);
+      }
     }
 
     return new Response(

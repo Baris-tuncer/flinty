@@ -28,6 +28,7 @@ import { LocationPicker } from '../../src/components/LocationPicker';
 import { EmptyState } from '../../src/components/EmptyState';
 import { FilterModal, DiscoverFilters } from '../../src/components/FilterModal';
 import { PremiumUpsellModal } from '../../src/components/PremiumUpsellModal';
+import { NotificationBell } from '../../src/components/NotificationBell';
 import { getCountryByCode } from '../../src/constants/locations';
 import { sendPushNotification } from '../../src/hooks/usePushNotifications';
 
@@ -328,6 +329,7 @@ export default function DiscoverScreen() {
               {activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
             </Text>
           </TouchableOpacity>
+          <NotificationBell />
         </View>
       </View>
 

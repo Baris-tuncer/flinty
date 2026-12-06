@@ -31,6 +31,7 @@ import { EmptyState } from '../../src/components/EmptyState';
 import { ProfileDetailModal } from '../../src/components/ProfileDetailModal';
 import { PremiumUpsellModal } from '../../src/components/PremiumUpsellModal';
 import { sendPushNotification } from '../../src/hooks/usePushNotifications';
+import { NotificationBell } from '../../src/components/NotificationBell';
 
 type Tab = 'likes' | 'viewers' | 'incoming' | 'sent';
 
@@ -417,6 +418,7 @@ export default function RequestsScreen() {
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.title}>{t('requests.title')}</Text>
+        <NotificationBell />
       </View>
 
       {/* Tab Switcher */}
@@ -564,6 +566,9 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.background,
   },
   header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     paddingHorizontal: Spacing.lg,
     paddingTop: Spacing.md,
     paddingBottom: Spacing.md,

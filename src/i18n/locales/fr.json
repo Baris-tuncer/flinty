@@ -309,6 +309,15 @@
       "resourcesBody": "En cas d'urgence, contactez toujours vos services d'urgence locaux en premier.\n\nNuméros d'urgence :\n- Turquie et UE : 112\n- États-Unis : 911\n- Royaume-Uni : 999\n\nRessources d'aide :\n- National Domestic Violence Hotline (États-Unis) : 1-800-799-7233\n- RAINN Sexual Assault Hotline (États-Unis) : 1-800-656-4673\n- ALO 183 Ligne d'aide sociale (Turquie)\n- Ligne d'assistance contre le cyberharcèlement (Turquie) : 182\n- Women's Aid (Royaume-Uni) : 0808 2000 247\n- Numéro d'urgence européen : 112\n\nSupport Flinty :\n- Préoccupations de sécurité : safety@flinty.app\n- Support général : support@flinty.app\n\nVous n'êtes pas seul(e). De l'aide est disponible, et demander de l'aide est un signe de force, pas de faiblesse."
     }
   },
+  "notifications": {
+    "title": "Notifications",
+    "empty": "Aucune notification",
+    "emptySubtitle": "Quand vous recevez des likes, des matchs et des messages, ils apparaitront ici.",
+    "justNow": "A l'instant",
+    "minutesAgo": "il y a {{count}} min",
+    "hoursAgo": "il y a {{count}} h",
+    "daysAgo": "il y a {{count}} j"
+  },
   "common": {
     "loading": "Chargement...",
     "error": "Une erreur est survenue",

@@ -309,6 +309,15 @@
       "resourcesBody": "Kontaktieren Sie in einem Notfall immer zuerst Ihren örtlichen Notdienst.\n\nNotrufnummern:\n- Türkei und EU: 112\n- Vereinigte Staaten: 911\n- Vereinigtes Königreich: 999\n\nHilfsangebote:\n- National Domestic Violence Hotline (USA): 1-800-799-7233\n- RAINN Sexual Assault Hotline (USA): 1-800-656-4673\n- ALO 183 Soziale Unterstützungshotline (Türkei)\n- Cyber-Mobbing-Hotline (Türkei): 182\n- Women's Aid (Vereinigtes Königreich): 0808 2000 247\n- Europäische Notrufnummer: 112\n\nFlinty-Support:\n- Sicherheitsbedenken: safety@flinty.app\n- Allgemeiner Support: support@flinty.app\n\nSie sind nicht allein. Hilfe ist verfügbar, und um Hilfe zu bitten ist ein Zeichen von Stärke, nicht von Schwäche."
     }
   },
+  "notifications": {
+    "title": "Benachrichtigungen",
+    "empty": "Noch keine Benachrichtigungen",
+    "emptySubtitle": "Wenn du Likes, Matches und Nachrichten erhaeltst, erscheinen sie hier.",
+    "justNow": "Gerade eben",
+    "minutesAgo": "vor {{count}} Min.",
+    "hoursAgo": "vor {{count}} Std.",
+    "daysAgo": "vor {{count}} T."
+  },
   "common": {
     "loading": "Laden...",
     "error": "Etwas ist schiefgegangen",

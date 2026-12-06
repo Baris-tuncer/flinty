@@ -309,6 +309,15 @@
       "resourcesBody": "En caso de emergencia, contacta siempre primero a los servicios de emergencia locales.\n\nNúmeros de emergencia:\n- Turquía y UE: 112\n- Estados Unidos: 911\n- Reino Unido: 999\n\nRecursos de apoyo:\n- Línea Nacional contra la Violencia Doméstica (EE. UU.): 1-800-799-7233\n- Línea de Agresión Sexual RAINN (EE. UU.): 1-800-656-4673\n- Línea de Apoyo Social ALO 183 (Turquía)\n- Línea contra el Ciberacoso (Turquía): 182\n- Women's Aid (Reino Unido): 0808 2000 247\n- Número de Emergencia Europeo: 112\n\nSoporte de Flinty:\n- Preocupaciones de seguridad: safety@flinty.app\n- Soporte general: support@flinty.app\n\nNo estás solo. La ayuda está disponible, y pedir ayuda es una señal de fortaleza, no de debilidad."
     }
   },
+  "notifications": {
+    "title": "Notificaciones",
+    "empty": "Sin notificaciones",
+    "emptySubtitle": "Cuando recibas likes, matches y mensajes, apareceran aqui.",
+    "justNow": "Ahora mismo",
+    "minutesAgo": "hace {{count}} min",
+    "hoursAgo": "hace {{count}} h",
+    "daysAgo": "hace {{count}} d"
+  },
   "common": {
     "loading": "Cargando...",
     "error": "Algo salio mal",

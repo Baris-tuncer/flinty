@@ -12,6 +12,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter, useFocusEffect } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { MessageCircle } from 'lucide-react-native';
+import { NotificationBell } from '../../src/components/NotificationBell';
 import {
   Colors,
   FontSize,
@@ -223,6 +224,7 @@ export default function ChatsScreen() {
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.title}>{t('chats.title')}</Text>
+        <NotificationBell />
       </View>
 
       {loading ? (
@@ -261,6 +263,9 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.background,
   },
   header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     paddingHorizontal: Spacing.lg,
     paddingTop: Spacing.md,
     paddingBottom: Spacing.md,

@@ -31,6 +31,7 @@ import { useSubscription } from '../../src/hooks/useSubscription';
 import { useProfileViews } from '../../src/hooks/useProfileViews';
 import { calculateAge } from '../../src/utils/age';
 import { Button } from '../../src/components/Button';
+import { NotificationBell } from '../../src/components/NotificationBell';
 
 export default function ProfileScreen() {
   const { t } = useTranslation();
@@ -53,6 +54,7 @@ export default function ProfileScreen() {
         {/* Header */}
         <View style={styles.header}>
           <Text style={styles.title}>{t('profile.title')}</Text>
+          <NotificationBell />
         </View>
 
         {/* Profile Card */}

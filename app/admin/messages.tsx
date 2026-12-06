@@ -443,7 +443,7 @@ export default function AdminMessagesScreen() {
               {realUser.full_name}
             </Text>
             <Text style={styles.headerSubtitle} numberOfLines={1}>
-              {seedProfile.full_name} olarak
+              as {seedProfile.full_name}
             </Text>
           </View>
         </View>
@@ -485,7 +485,7 @@ export default function AdminMessagesScreen() {
           <View style={styles.inputBar}>
             <TextInput
               style={styles.textInput}
-              placeholder={`${seedProfile.full_name} olarak yaz...`}
+              placeholder={`Write as ${seedProfile.full_name}...`}
               placeholderTextColor={Colors.textTertiary}
               value={inputText}
               onChangeText={setInputText}
@@ -568,7 +568,7 @@ export default function AdminMessagesScreen() {
   const renderConversation = ({ item }: { item: SeedConversation }) => {
     const lastMsgContent = item.lastMessage
       ? item.lastMessage.sender_id === item.seedProfile.id
-        ? `Sen: ${item.lastMessage.content}`
+        ? `You: ${item.lastMessage.content}`
         : item.lastMessage.content
       : 'No messages yet';
     const lastMsgTime = item.lastMessage

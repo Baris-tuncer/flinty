@@ -45,6 +45,7 @@ import { useSubscription } from '../../src/hooks/useSubscription';
 import { useReferral } from '../../src/hooks/useReferral';
 import { Button } from '../../src/components/Button';
 import { Input } from '../../src/components/Input';
+import { NotificationBell } from '../../src/components/NotificationBell';
 
 const LANGUAGES = [
   { code: 'en', name: 'English' },
@@ -298,6 +299,7 @@ export default function SettingsScreen() {
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.title}>{t('profile.settings')}</Text>
+        <NotificationBell />
       </View>
 
       <ScrollView style={styles.settingsList}>
@@ -659,6 +661,9 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.background,
   },
   header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     paddingHorizontal: Spacing.lg,
     paddingTop: Spacing.md,
     paddingBottom: Spacing.md,
