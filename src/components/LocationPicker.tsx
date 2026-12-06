@@ -99,7 +99,7 @@ export function LocationPicker({
                   style={styles.row}
                   onPress={() => handleCountrySelect(country)}
                 >
-                  <Text style={styles.rowText}>{country.name}</Text>
+                  <Text style={styles.rowText}>{t(`countries.${country.code}`, { defaultValue: country.name })}</Text>
                   <View style={styles.rowRight}>
                     {selectedCountryCode === country.code && (
                       <Check size={18} color={Colors.accent} strokeWidth={2} />

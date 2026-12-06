@@ -129,7 +129,7 @@ export function FilterModal({
   const getLocationDisplay = () => {
     if (searchCityName) return searchCityName;
     const country = TARGET_COUNTRIES.find((c) => c.code === searchCountry);
-    return country?.name || searchCountry;
+    return t(`countries.${searchCountry}`, { defaultValue: country?.name || searchCountry });
   };
 
   const getDropdownSummary = (
@@ -219,7 +219,7 @@ export function FilterModal({
                 styles.locationItemText,
                 searchCountry === country.code && !searchCity && styles.locationItemTextSelected,
               ]}>
-                {country.name} ({t('discover.filterAll')})
+                {t(`countries.${country.code}`, { defaultValue: country.name })} ({t('discover.filterAll')})
               </Text>
               {searchCountry === country.code && !searchCity && (
                 <Check size={16} color={Colors.accent} strokeWidth={2} />

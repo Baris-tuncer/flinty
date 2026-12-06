@@ -231,7 +231,7 @@ export default function DiscoverScreen() {
     }
   };
 
-  const countryName = searchCountry ? (getCountryByCode(searchCountry)?.name ?? searchCountry) : t('discover.allCountries');
+  const countryName = searchCountry ? t(`countries.${searchCountry}`, { defaultValue: getCountryByCode(searchCountry)?.name ?? searchCountry }) : t('discover.allCountries');
 
   const handleLike = async (profile: Profile) => {
     if (!user || !myProfile || likedIds.has(profile.id)) return;
