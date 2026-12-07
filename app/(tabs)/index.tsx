@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
   View,
   Text,
@@ -33,6 +33,7 @@ import { getCountryByCode } from '../../src/constants/locations';
 import { sendPushNotification } from '../../src/hooks/usePushNotifications';
 
 const MIN_PROFILES_THRESHOLD = 10;
+const PAGE_SIZE = 20;
 
 export default function DiscoverScreen() {
   const { t } = useTranslation();
@@ -55,7 +56,10 @@ export default function DiscoverScreen() {
     myProfile?.search_city_name ?? myProfile?.city_name ?? ''
   );
   const [likedIds, setLikedIds] = useState<Set<string>>(new Set());
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [hasMore, setHasMore] = useState(true);
   const [showPremiumUpsell, setShowPremiumUpsell] = useState(false);
+  const excludeIdsRef = useRef<string[]>([]);
   const [filters, setFilters] = useState<DiscoverFilters>({
     genders: myProfile?.filter_genders ?? [],
     minAge: myProfile?.filter_min_age ?? 18,
@@ -87,6 +91,26 @@ export default function DiscoverScreen() {
     q = q.gte('date_of_birth', minDob.toISOString().split('T')[0]);
     return q;
   }, [filters]);
+
+  const buildBaseQuery = useCallback(() => {
+    let query = supabase
+      .from('profiles')
+      .select('*')
+      .eq('is_active', true)
+      .eq('is_onboarded', true);
+
+    if (searchCountry) {
+      query = query.eq('current_country_code', searchCountry);
+    }
+    if (searchCity) {
+      query = query.eq('current_city_id', searchCity);
+    }
+    if (excludeIdsRef.current.length > 0) {
+      query = query.not('id', 'in', `(${excludeIdsRef.current.join(',')})`);
+    }
+    query = applyFiltersToQuery(query);
+    return query;
+  }, [searchCountry, searchCity, applyFiltersToQuery]);
 
   const fetchProfiles = useCallback(async () => {
     if (!user) return;
@@ -125,34 +149,17 @@ export default function DiscoverScreen() {
     const likedUserIds = (sentLikes ?? []).map((l) => l.liked_id);
 
     const excludeIds = [user.id, ...blockedIds, ...sentIds, ...receivedIds, ...likedUserIds];
+    excludeIdsRef.current = excludeIds;
     setLikedIds(new Set(likedUserIds));
 
-    // Fetch city profiles
-    let query = supabase
-      .from('profiles')
-      .select('*')
-      .eq('is_active', true)
-      .eq('is_onboarded', true);
-
-    if (searchCountry) {
-      query = query.eq('current_country_code', searchCountry);
-    }
-
-    if (searchCity) {
-      query = query.eq('current_city_id', searchCity);
-    }
-
-    if (excludeIds.length > 0) {
-      query = query.not('id', 'in', `(${excludeIds.join(',')})`);
-    }
-
-    query = applyFiltersToQuery(query);
-
+    // Fetch first page of profiles
+    let query = buildBaseQuery();
     const { data: cityData } = await query
       .order('created_at', { ascending: false })
-      .limit(50);
+      .range(0, PAGE_SIZE - 1);
     const cityResults = (cityData ?? []) as Profile[];
     setProfiles(cityResults);
+    setHasMore(cityResults.length >= PAGE_SIZE);
 
     // If fewer than threshold, fetch country-level
     if (cityResults.length < MIN_PROFILES_THRESHOLD && searchCity) {
@@ -167,13 +174,33 @@ export default function DiscoverScreen() {
       countryQuery = applyFiltersToQuery(countryQuery);
       const { data: countryData } = await countryQuery
         .order('created_at', { ascending: false })
-        .limit(20);
+        .range(0, PAGE_SIZE - 1);
       setCountryProfiles((countryData ?? []) as Profile[]);
     } else {
       setCountryProfiles([]);
     }
 
-  }, [user, searchCountry, searchCity, applyFiltersToQuery]);
+  }, [user, searchCountry, searchCity, applyFiltersToQuery, buildBaseQuery]);
+
+  const loadMoreProfiles = useCallback(async () => {
+    if (!user || loadingMore || !hasMore) return;
+    setLoadingMore(true);
+
+    const from = profiles.length;
+    const to = from + PAGE_SIZE - 1;
+
+    let query = buildBaseQuery();
+    const { data } = await query
+      .order('created_at', { ascending: false })
+      .range(from, to);
+    const newResults = (data ?? []) as Profile[];
+
+    if (newResults.length > 0) {
+      setProfiles((prev) => [...prev, ...newResults]);
+    }
+    setHasMore(newResults.length >= PAGE_SIZE);
+    setLoadingMore(false);
+  }, [user, loadingMore, hasMore, profiles.length, buildBaseQuery]);
 
   useEffect(() => {
     setLoading(true);
@@ -272,23 +299,44 @@ export default function DiscoverScreen() {
     }
   };
 
-  const renderSectionHeader = (title: string) => (
-    <View style={styles.sectionHeader}>
-      <Text style={styles.sectionTitle}>{title}</Text>
-    </View>
-  );
-
-  const renderCards = (data: Profile[]) => (
+  const renderProfileItem = useCallback(({ item }: { item: Profile }) => (
     <View style={styles.cardList}>
-      {data.map((item) => (
-        <ProfileCard
-          key={item.id}
-          profile={item}
-          onPress={() => setSelectedProfile(item)}
-          onLike={() => handleLike(item)}
-          isLiked={likedIds.has(item.id)}
-        />
-      ))}
+      <ProfileCard
+        profile={item}
+        onPress={() => setSelectedProfile(item)}
+        onLike={() => handleLike(item)}
+        isLiked={likedIds.has(item.id)}
+      />
+    </View>
+  ), [likedIds, handleLike]);
+
+  const renderFooter = () => (
+    <View>
+      {loadingMore && (
+        <View style={styles.loadingMore}>
+          <ActivityIndicator size="small" color={Colors.accent} />
+        </View>
+      )}
+      {countryProfiles.length > 0 && (
+        <>
+          <View style={styles.sectionHeader}>
+            <Text style={styles.sectionTitle}>
+              {t('discover.otherInCountry', { country: countryName })}
+            </Text>
+          </View>
+          <View style={styles.cardList}>
+            {countryProfiles.map((item) => (
+              <ProfileCard
+                key={item.id}
+                profile={item}
+                onPress={() => setSelectedProfile(item)}
+                onLike={() => handleLike(item)}
+                isLiked={likedIds.has(item.id)}
+              />
+            ))}
+          </View>
+        </>
+      )}
     </View>
   );
 
@@ -336,40 +384,37 @@ export default function DiscoverScreen() {
         <View style={styles.loadingContainer}>
           <ActivityIndicator size="large" color={Colors.accent} />
         </View>
-      ) : (
+      ) : profiles.length === 0 ? (
         <FlatList
           data={[1]}
-          keyExtractor={() => 'main'}
+          keyExtractor={() => 'empty'}
           renderItem={() => (
-            <View>
-              {profiles.length > 0 ? (
-                renderCards(profiles)
-              ) : (
-                <EmptyState
-                  title={
-                    searchCityName
-                      ? t('discover.emptyCity', { city: searchCityName })
-                      : t('discover.noProfiles')
-                  }
-                />
-              )}
-
-              {countryProfiles.length > 0 && (
-                <>
-                  {renderSectionHeader(
-                    t('discover.otherInCountry', { country: countryName })
-                  )}
-                  {renderCards(countryProfiles)}
-                </>
-              )}
-
-            </View>
+            <EmptyState
+              title={
+                searchCityName
+                  ? t('discover.emptyCity', { city: searchCityName })
+                  : t('discover.noProfiles')
+              }
+            />
           )}
           contentContainerStyle={styles.listContent}
           refreshControl={
             <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
           }
+        />
+      ) : (
+        <FlatList
+          data={profiles}
+          keyExtractor={(item) => item.id}
+          renderItem={renderProfileItem}
+          contentContainerStyle={styles.listContent}
+          refreshControl={
+            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+          }
           showsVerticalScrollIndicator={false}
+          onEndReached={loadMoreProfiles}
+          onEndReachedThreshold={0.5}
+          ListFooterComponent={renderFooter}
         />
       )}
 
@@ -493,5 +538,9 @@ const styles = StyleSheet.create({
     fontSize: FontSize.md,
     fontWeight: FontWeight.semibold,
     color: Colors.textSecondary,
+  },
+  loadingMore: {
+    paddingVertical: Spacing.lg,
+    alignItems: 'center',
   },
 });
