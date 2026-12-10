@@ -156,6 +156,7 @@ export default function DiscoverScreen() {
     let query = buildBaseQuery();
     const { data: cityData } = await query
       .order('created_at', { ascending: false })
+      .order('id', { ascending: false })
       .range(0, PAGE_SIZE - 1);
     const cityResults = (cityData ?? []) as Profile[];
     setProfiles(cityResults);
@@ -174,6 +175,7 @@ export default function DiscoverScreen() {
       countryQuery = applyFiltersToQuery(countryQuery);
       const { data: countryData } = await countryQuery
         .order('created_at', { ascending: false })
+        .order('id', { ascending: false })
         .range(0, PAGE_SIZE - 1);
       setCountryProfiles((countryData ?? []) as Profile[]);
     } else {
@@ -192,11 +194,16 @@ export default function DiscoverScreen() {
     let query = buildBaseQuery();
     const { data } = await query
       .order('created_at', { ascending: false })
+      .order('id', { ascending: false })
       .range(from, to);
     const newResults = (data ?? []) as Profile[];
 
     if (newResults.length > 0) {
-      setProfiles((prev) => [...prev, ...newResults]);
+      setProfiles((prev) => {
+        const existingIds = new Set(prev.map(p => p.id));
+        const unique = newResults.filter(p => !existingIds.has(p.id));
+        return [...prev, ...unique];
+      });
     }
     setHasMore(newResults.length >= PAGE_SIZE);
     setLoadingMore(false);
