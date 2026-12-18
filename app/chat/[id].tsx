@@ -11,6 +11,7 @@ import {
   Image,
   Alert,
   ActivityIndicator,
+  Modal,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -53,6 +54,7 @@ export default function ChatScreen() {
   const [sending, setSending] = useState(false);
   const [translatingId, setTranslatingId] = useState<string | null>(null);
   const [showMenu, setShowMenu] = useState(false);
+  const [showReportModal, setShowReportModal] = useState(false);
 
   const fetchMessages = useCallback(async () => {
     if (!id) return;
@@ -201,6 +203,7 @@ export default function ChatScreen() {
 
   const handleReport = (reason: ReportReason) => {
     if (!user || !otherId) return;
+    setShowReportModal(false);
     supabase
       .from('user_blocks_reports')
       .insert({
@@ -211,7 +214,6 @@ export default function ChatScreen() {
       })
       .then(() => {
         Alert.alert('', t('profile.reportSubmitted'));
-        setShowMenu(false);
       });
   };
 
@@ -336,7 +338,10 @@ export default function ChatScreen() {
           </TouchableOpacity>
           <TouchableOpacity
             style={styles.menuItem}
-            onPress={() => handleReport('harassment')}
+            onPress={() => {
+              setShowMenu(false);
+              setShowReportModal(true);
+            }}
           >
             <Flag size={16} color={Colors.textSecondary} strokeWidth={1.5} />
             <Text style={styles.menuItemText}>{t('profile.report')}</Text>
@@ -395,6 +400,32 @@ export default function ChatScreen() {
           </TouchableOpacity>
         </View>
       </KeyboardAvoidingView>
+
+      {/* Report Reason Picker */}
+      <Modal visible={showReportModal} transparent animationType="fade">
+        <View style={styles.reportOverlay}>
+          <View style={styles.reportModal}>
+            <Text style={styles.reportTitle}>{t('profile.reportTitle')}</Text>
+            {(['inappropriate_content', 'fake_profile', 'harassment', 'spam', 'commercial_solicitation', 'underage', 'other'] as ReportReason[]).map((reason) => (
+              <TouchableOpacity
+                key={reason}
+                style={styles.reportOption}
+                onPress={() => handleReport(reason)}
+              >
+                <Text style={styles.reportOptionText}>
+                  {t(`profile.reportReasons.${reason}`)}
+                </Text>
+              </TouchableOpacity>
+            ))}
+            <TouchableOpacity
+              style={styles.reportCancel}
+              onPress={() => setShowReportModal(false)}
+            >
+              <Text style={styles.reportCancelText}>{t('profile.cancel')}</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 }
@@ -565,5 +596,41 @@ const styles = StyleSheet.create({
   },
   sendButtonDisabled: {
     backgroundColor: Colors.surface,
+  },
+  reportOverlay: {
+    flex: 1,
+    backgroundColor: Colors.overlay,
+    justifyContent: 'flex-end',
+  },
+  reportModal: {
+    backgroundColor: Colors.background,
+    borderTopLeftRadius: BorderRadius.xl,
+    borderTopRightRadius: BorderRadius.xl,
+    padding: Spacing.xl,
+    paddingBottom: Spacing.section,
+  },
+  reportTitle: {
+    fontSize: FontSize.lg,
+    fontWeight: FontWeight.bold,
+    color: Colors.textPrimary,
+    marginBottom: Spacing.lg,
+  },
+  reportOption: {
+    paddingVertical: Spacing.md,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.border,
+  },
+  reportOptionText: {
+    fontSize: FontSize.md,
+    color: Colors.textPrimary,
+  },
+  reportCancel: {
+    marginTop: Spacing.lg,
+    alignItems: 'center',
+  },
+  reportCancelText: {
+    fontSize: FontSize.md,
+    color: Colors.textSecondary,
+    fontWeight: FontWeight.medium,
   },
 });

@@ -1,0 +1,64 @@
+{
+  "app": {
+    "name": "Flinty",
+    "subtitle": {
+      "en": "Meet genuine people near you",
+      "tr": "Yakınındaki gerçek insanlarla tanış"
+    },
+    "bundleId": "com.flinty.app",
+    "version": "1.0.0",
+    "copyright": "2026 Flinty",
+    "automaticRelease": true,
+    "primaryCategory": "SOCIAL_NETWORKING",
+    "secondaryCategory": "LIFESTYLE"
+  },
+  "rating": {
+    "ageRating": "17+",
+    "matureContent": true,
+    "userGeneratedContent": true,
+    "unrestrictedWebAccess": false,
+    "gamblingSimulated": false,
+    "frequentIntenseReferences": false
+  },
+  "review": {
+    "demoAccount": {
+      "email": "review@flinty.app",
+      "password": "FlintyReview2026!"
+    },
+    "notes": "Flinty is a dating app for adults (18+) designed for genuine connections.\n\nDEMO ACCOUNT: Use the demo credentials above to sign in via the 'Continue with Email' button, then enter the password on the next screen.\n\nCONTENT MODERATION: All profile photos and bios are manually reviewed by our moderation team. Users can report inappropriate content via the flag icon on any profile or the three-dot menu in chat. Reports are reviewed within 24 hours. Users can also block other users. Blocked users are hidden from all feeds and cannot send messages.\n\nUSER GENERATED CONTENT: Profile photos, bios, and chat messages are user-generated. The app has a comprehensive report/block system with 7 report reason categories (inappropriate content, fake profile, harassment, spam, commercial solicitation, underage, other).\n\nSUBSCRIPTION: Optional premium subscription via Apple IAP (RevenueCat). Free users can browse all profiles, send 5 likes/day, 3 match requests/day, and chat unlimited with matches. Premium unlocks unlimited likes/requests and shows who liked/viewed your profile. 30-day free trial for new subscribers.\n\nACCOUNT DELETION: Available at Profile > Settings > Delete Account. Permanently deletes all user data including profile, photos, messages, and match history.\n\nPRIVACY: Privacy policy available at https://baris-tuncer.github.io/flinty/privacy.html and in-app at Settings > Privacy Policy. Compliant with GDPR, KVKK (Turkish data protection), and CCPA.\n\nSAFETY: Community guidelines and safety tips are accessible from the app. No background location tracking — location is collected once during onboarding at city level only.",
+    "contact": {
+      "name": "Baris Tuncer",
+      "email": "baristuncer80@icloud.com",
+      "phone": "+905332951303"
+    }
+  },
+  "privacy": {
+    "privacyPolicyUrl": "https://baris-tuncer.github.io/flinty/privacy.html",
+    "dataCollection": {
+      "name": true,
+      "email": true,
+      "photos": true,
+      "location": "approximate",
+      "messages": true,
+      "purchases": true,
+      "deviceId": false,
+      "advertisingData": false,
+      "healthData": false,
+      "financialData": false
+    },
+    "dataSharing": {
+      "analytics": false,
+      "advertising": false,
+      "thirdParty": false
+    },
+    "dataLinkedToUser": ["name", "email", "photos", "location", "purchases"],
+    "dataNotLinkedToUser": [],
+    "trackingEnabled": false
+  },
+  "screenshots": {
+    "requiredDevices": {
+      "ios": ["iPhone 6.7 inch (iPhone 15 Pro Max)", "iPhone 6.5 inch (iPhone 11 Pro Max)"],
+      "android": ["phone", "7-inch tablet", "10-inch tablet"]
+    }
+  }
+}

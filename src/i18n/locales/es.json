@@ -410,6 +410,8 @@
       "priorityPlacement": "Prioridad en el feed de descubrimiento"
     },
     "restore": "Restaurar compras",
-    "packagesLoading": "Cargando paquetes de suscripcion..."
+    "packagesLoading": "Cargando paquetes de suscripcion...",
+    "subscriptionTerms": "El pago se cargara a tu cuenta de App Store. La suscripcion se renueva automaticamente a menos que se cancele al menos 24 horas antes del final del periodo actual. Cancela en cualquier momento en Ajustes > ID de Apple > Suscripciones.",
+    "trialTerms": "Comienza tu prueba gratuita de 30 dias. Sin cargos durante el periodo de prueba."
   }
 }

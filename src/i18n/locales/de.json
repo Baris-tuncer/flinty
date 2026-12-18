@@ -410,6 +410,8 @@
       "priorityPlacement": "Prioritat im Entdecken-Feed"
     },
     "restore": "Kaufe wiederherstellen",
-    "packagesLoading": "Abo-Pakete werden geladen..."
+    "packagesLoading": "Abo-Pakete werden geladen...",
+    "subscriptionTerms": "Die Zahlung wird Ihrem App Store Konto belastet. Das Abonnement verlangert sich automatisch, es sei denn, es wird mindestens 24 Stunden vor Ende des aktuellen Zeitraums gekuendigt. Jederzeit kuendbar unter Einstellungen > Apple-ID > Abonnements.",
+    "trialTerms": "Starten Sie Ihre 30-tagige kostenlose Testphase. Keine Gebuehren waehrend der Testphase."
   }
 }

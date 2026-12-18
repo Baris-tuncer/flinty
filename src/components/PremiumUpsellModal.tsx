@@ -41,7 +41,6 @@ const FEATURE_KEYS = [
   'unlimitedRequests',
   'seeWhoLikes',
   'seeWhoViewed',
-  'priorityPlacement',
 ];
 
 export function PremiumUpsellModal({

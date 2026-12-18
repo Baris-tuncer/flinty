@@ -410,6 +410,8 @@
       "priorityPlacement": "Priorite dans le fil de decouverte"
     },
     "restore": "Restaurer les achats",
-    "packagesLoading": "Chargement des abonnements..."
+    "packagesLoading": "Chargement des abonnements...",
+    "subscriptionTerms": "Le paiement sera debite sur votre compte App Store. L'abonnement se renouvelle automatiquement sauf annulation au moins 24 heures avant la fin de la periode en cours. Annulez a tout moment dans Reglages > Identifiant Apple > Abonnements.",
+    "trialTerms": "Commencez votre essai gratuit de 30 jours. Aucun frais pendant la periode d'essai."
   }
 }
