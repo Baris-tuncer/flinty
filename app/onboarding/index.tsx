@@ -183,7 +183,7 @@ export default function OnboardingScreen() {
   };
 
   const handleStep2Continue = () => {
-    if (photos.length < 3) {
+    if (photos.length < 1) {
       Alert.alert('', t('onboarding.minPhotosRequired'));
       return;
     }
@@ -443,7 +443,7 @@ export default function OnboardingScreen() {
             <Button
               title={isEditing ? t('profile.save') : t('onboarding.continue')}
               onPress={handleStep2Continue}
-              disabled={photos.length < 3}
+              disabled={photos.length < 1}
               loading={loading}
               fullWidth
               size="lg"

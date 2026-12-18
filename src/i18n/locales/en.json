@@ -50,8 +50,8 @@
     "selectGender": "Select your gender",
     "selectOrientation": "Select your orientation",
     "photos": "Photos",
-    "photosSubtitle": "Upload 3 to 6 photos",
-    "minPhotos": "min. 3 required",
+    "photosSubtitle": "Upload 1 to 6 photos",
+    "minPhotos": "min. 1 required",
     "addPhoto": "Add Photo",
     "ageVerification": "I confirm I am 18 years or older",
     "ageError": "You must be at least 18 years old to use Flinty",
@@ -64,7 +64,7 @@
     "enterFullName": "Please enter your full name",
     "enterDateOfBirth": "Please enter date of birth as YYYY-MM-DD",
     "selectGenderRequired": "Please select your gender",
-    "minPhotosRequired": "Please upload at least 3 photos",
+    "minPhotosRequired": "Please upload at least 1 photo",
     "acceptAgreements": "Please accept all required agreements"
   },
   "discover": {

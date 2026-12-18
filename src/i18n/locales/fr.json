@@ -48,8 +48,8 @@
     "selectGender": "Sélectionnez votre genre",
     "selectOrientation": "Sélectionnez votre orientation",
     "photos": "Photos",
-    "photosSubtitle": "Telechargez 3 a 6 photos",
-    "minPhotos": "min. 3 requis",
+    "photosSubtitle": "Telechargez 1 a 6 photos",
+    "minPhotos": "min. 1 requis",
     "addPhoto": "Ajouter une photo",
     "ageVerification": "Je confirme avoir 18 ans ou plus",
     "ageError": "Vous devez avoir au moins 18 ans",
@@ -62,7 +62,7 @@
     "enterFullName": "Veuillez entrer votre nom complet",
     "enterDateOfBirth": "Veuillez entrer votre date de naissance au format AAAA-MM-JJ",
     "selectGenderRequired": "Veuillez selectionner votre genre",
-    "minPhotosRequired": "Veuillez telecharger au moins 3 photos",
+    "minPhotosRequired": "Veuillez telecharger au moins 1 photo",
     "acceptAgreements": "Veuillez accepter tous les accords requis"
   },
   "discover": {

@@ -50,8 +50,8 @@
     "selectGender": "Cinsiyetinizi seçin",
     "selectOrientation": "Yöneliminizi seçin",
     "photos": "Fotograflar",
-    "photosSubtitle": "3 ile 6 arasi fotograf yukleyin",
-    "minPhotos": "en az 3 gerekli",
+    "photosSubtitle": "1 ile 6 arasi fotograf yukleyin",
+    "minPhotos": "en az 1 gerekli",
     "addPhoto": "Fotograf Ekle",
     "ageVerification": "18 yasinda veya uzerinde oldugumu onayliyorum",
     "ageError": "Flinty'yi kullanmak icin en az 18 yasinda olmaniz gerekiyor",
@@ -64,7 +64,7 @@
     "enterFullName": "Lutfen ad soyadinizi girin",
     "enterDateOfBirth": "Lutfen dogum tarihinizi YYYY-AA-GG formatinda girin",
     "selectGenderRequired": "Lutfen cinsiyetinizi secin",
-    "minPhotosRequired": "Lutfen en az 3 fotograf yukleyin",
+    "minPhotosRequired": "Lutfen en az 1 fotograf yukleyin",
     "acceptAgreements": "Lutfen tum gerekli sozlesmeleri kabul edin"
   },
   "discover": {
