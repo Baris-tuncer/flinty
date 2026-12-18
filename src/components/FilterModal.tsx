@@ -129,6 +129,7 @@ export function FilterModal({
   };
 
   const getLocationDisplay = () => {
+    if (!searchCountry) return t('discover.allCountries');
     if (searchCityName) return searchCityName;
     const country = TARGET_COUNTRIES.find((c) => c.code === searchCountry);
     return t(`countries.${searchCountry}`, { defaultValue: country?.name || searchCountry });
@@ -206,6 +207,27 @@ export function FilterModal({
 
     return (
       <View style={styles.locationPickerContainer}>
+        <TouchableOpacity
+          style={[
+            styles.locationItem,
+            !searchCountry && styles.locationItemSelected,
+          ]}
+          onPress={() => {
+            setSearchCountry('');
+            setSearchCity('');
+            setSearchCityName('');
+          }}
+        >
+          <Text style={[
+            styles.locationItemText,
+            !searchCountry && styles.locationItemTextSelected,
+          ]}>
+            {t('discover.allCountries')}
+          </Text>
+          {!searchCountry && (
+            <Check size={16} color={Colors.accent} strokeWidth={2} />
+          )}
+        </TouchableOpacity>
         {TARGET_COUNTRIES.map((country) => (
           <View key={country.code}>
             <TouchableOpacity

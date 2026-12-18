@@ -34,7 +34,7 @@ import { GENDER_OPTIONS, ORIENTATION_OPTIONS } from '../../src/constants/profile
 import { useReferral } from '../../src/hooks/useReferral';
 
 export default function OnboardingScreen() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const router = useRouter();
   const { user, profile: existingProfile, refreshProfile } = useAuth();
   const location = useLocation();
@@ -250,6 +250,7 @@ export default function OnboardingScreen() {
           current_country_code: location.countryCode,
           current_city_id: location.cityId,
           current_city_name: location.cityName,
+          interface_language: i18n.language,
           age_verified: true,
           eula_accepted_at: new Date().toISOString(),
           privacy_consent_at: new Date().toISOString(),
@@ -261,6 +262,9 @@ export default function OnboardingScreen() {
       if (error) {
         Alert.alert(t('common.error'), error.message);
       } else {
+        await supabase.auth.updateUser({
+          data: { interface_language: i18n.language },
+        });
         if (referralApplied) {
           await completeReferral();
         }

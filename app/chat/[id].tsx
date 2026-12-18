@@ -86,7 +86,7 @@ export default function ChatScreen() {
     if (!id) return;
 
     const channel = supabase
-      .channel(`chat_${id}`)
+      .channel(`chat_${id}_${Date.now()}`)
       .on(
         'postgres_changes',
         {

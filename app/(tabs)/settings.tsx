@@ -92,7 +92,7 @@ const SettingsRow = ({
 );
 
 export default function SettingsScreen() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const router = useRouter();
   const { user, profile, signOut, refreshProfile } = useAuth();
   const { packages, isPremium, purchasePackage, restorePurchases, loading: subLoading } =
@@ -144,6 +144,9 @@ export default function SettingsScreen() {
         .from('profiles')
         .update({ interface_language: langCode })
         .eq('id', user.id);
+      await supabase.auth.updateUser({
+        data: { interface_language: langCode },
+      });
       await refreshProfile();
     }
     setShowLanguagePicker(false);
@@ -194,6 +197,7 @@ export default function SettingsScreen() {
     try {
       const { error } = await supabase.auth.signInWithOtp({
         email: user.email,
+        options: { data: { interface_language: i18n.language } },
       });
       if (error) {
         Alert.alert(t('common.error'), error.message);

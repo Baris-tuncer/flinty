@@ -207,7 +207,7 @@ export default function AdminMessagesScreen() {
   // Real-time: listen for new messages and match requests
   useEffect(() => {
     const msgChannel = supabase
-      .channel('admin_seed_messages')
+      .channel(`admin_seed_messages_${Date.now()}`)
       .on(
         'postgres_changes',
         { event: 'INSERT', schema: 'public', table: 'messages' },
@@ -236,7 +236,7 @@ export default function AdminMessagesScreen() {
       .subscribe();
 
     const reqChannel = supabase
-      .channel('admin_seed_requests')
+      .channel(`admin_seed_requests_${Date.now()}`)
       .on(
         'postgres_changes',
         { event: 'INSERT', schema: 'public', table: 'match_requests' },

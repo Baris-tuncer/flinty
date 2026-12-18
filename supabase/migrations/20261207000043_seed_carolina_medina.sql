@@ -1,0 +1,65 @@
+-- Seed profile: Carolina Medina — Barcelona, Spain / from Colombia (AI-generated photo)
+
+INSERT INTO auth.users (
+  id, instance_id, aud, role, email, encrypted_password,
+  email_confirmed_at, raw_app_meta_data, raw_user_meta_data,
+  created_at, updated_at, confirmation_token, recovery_token
+) VALUES (
+  'a0000000-0000-0000-0000-000000000130',
+  '00000000-0000-0000-0000-000000000000',
+  'authenticated',
+  'authenticated',
+  'carolina.medina.test@flinty.app',
+  '$2a$10$PznXKOCt/5EhVLxRXCGjLOhv9gTq2EIPLjmFKV4VGLyR5HLnUf1Hm',
+  NOW(),
+  '{"provider": "email", "providers": ["email"]}',
+  '{}',
+  NOW(),
+  NOW(),
+  '',
+  ''
+) ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO auth.identities (
+  id, user_id, provider_id, provider, identity_data,
+  last_sign_in_at, created_at, updated_at
+) VALUES (
+  'a0000000-0000-0000-0000-000000000130',
+  'a0000000-0000-0000-0000-000000000130',
+  'carolina.medina.test@flinty.app',
+  'email',
+  jsonb_build_object('sub', 'a0000000-0000-0000-0000-000000000130', 'email', 'carolina.medina.test@flinty.app'),
+  NOW(),
+  NOW(),
+  NOW()
+) ON CONFLICT DO NOTHING;
+
+UPDATE public.profiles SET
+  full_name = 'Carolina Medina',
+  date_of_birth = '1998-09-05',
+  gender = 'woman',
+  orientation = 'straight',
+  bio = 'I work in digital marketing for a lifestyle brand in Barcelona, which means my days are a mix of content strategy, analytics, and trying to make things look effortless on social media when in reality nothing about it is effortless — but I genuinely enjoy the creative side of it, figuring out what makes people stop scrolling and actually pay attention. I grew up in Medellín and moved to Spain four years ago when an opportunity came up that I could not say no to, and even though leaving Colombia was one of the hardest things I have ever done, Barcelona turned out to be the kind of city that makes you fall in love with it slowly and then completely. The thing I miss most about home is the energy — the way people in Medellín talk with their whole body, the music coming out of every window, the way my family turns any gathering into a full production with enough food to feed the entire neighborhood — and I try to bring that warmth into my life here even when the culture around me is more reserved. I spend most of my weekends at the beach or wandering through the Gothic Quarter finding small shops and cafés I have somehow never noticed before, and I have developed a serious obsession with the natural wine bars in Poble-sec that my Colombian friends back home would absolutely not understand. I cook a lot and my specialty is finding ways to mix Colombian and Spanish flavors — I once made patacones with romesco sauce and my roommate said it was the best thing she had ever eaten, and I have been riding that compliment for months. I want someone who knows how to laugh at themselves, because life is too short to take everything seriously and the people I love most are the ones who can find something funny even on a terrible day.',
+  bio_translations = '{
+    "en": "I work in digital marketing for a lifestyle brand in Barcelona, which means my days are a mix of content strategy, analytics, and trying to make things look effortless on social media when in reality nothing about it is effortless — but I genuinely enjoy the creative side of it, figuring out what makes people stop scrolling and actually pay attention. I grew up in Medellín and moved to Spain four years ago when an opportunity came up that I could not say no to, and even though leaving Colombia was one of the hardest things I have ever done, Barcelona turned out to be the kind of city that makes you fall in love with it slowly and then completely. The thing I miss most about home is the energy — the way people in Medellín talk with their whole body, the music coming out of every window, the way my family turns any gathering into a full production with enough food to feed the entire neighborhood — and I try to bring that warmth into my life here even when the culture around me is more reserved. I spend most of my weekends at the beach or wandering through the Gothic Quarter finding small shops and cafés I have somehow never noticed before, and I have developed a serious obsession with the natural wine bars in Poble-sec that my Colombian friends back home would absolutely not understand. I cook a lot and my specialty is finding ways to mix Colombian and Spanish flavors — I once made patacones with romesco sauce and my roommate said it was the best thing she had ever eaten, and I have been riding that compliment for months. I want someone who knows how to laugh at themselves, because life is too short to take everything seriously and the people I love most are the ones who can find something funny even on a terrible day.",
+    "tr": "Barselona''da bir yaşam tarzı markası için dijital pazarlama alanında çalışıyorum, bu da günlerimin içerik stratejisi, analitik ve sosyal medyada her şeyin zahmetsiz görünmesini sağlamaya çalışmaktan oluştuğu anlamına geliyor ki gerçekte hiçbir şeyi zahmetsiz değil — ama işin yaratıcı tarafından gerçekten keyif alıyorum, insanların kaydırmayı bırakıp gerçekten dikkat etmesini sağlayan şeyin ne olduğunu bulmak. Medellín''de büyüdüm ve dört yıl önce hayır diyemeyeceğim bir fırsat çıktığında İspanya''ya taşındım, ve Kolombiya''yı bırakmak hayatımda yaptığım en zor şeylerden biri olsa da Barselona seni yavaşça ve sonra tamamen aşık eden türden bir şehir çıktı. Memleket hakkında en çok özlediğim şey enerji — Medellín''deki insanların tüm vücutlarıyla konuşma şekli, her pencereden gelen müzik, ailemin herhangi bir buluşmayı tüm mahalleyi doyuracak kadar yemekle tam bir prodüksiyona dönüştürme şekli — ve etrafımdaki kültür daha çekingen olsa bile buradaki hayatıma o sıcaklığı getirmeye çalışıyorum. Hafta sonlarımın çoğunu sahilde ya da Gotik Mahalle''de daha önce bir şekilde fark etmediğim küçük dükkânlar ve kafeler bularak dolaşarak geçiriyorum, ve Poble-sec''teki doğal şarap barlarına ciddi bir takıntı geliştirdim ki Kolombiya''daki arkadaşlarım bunu kesinlikle anlamaz. Çok yemek yapıyorum ve uzmanlığım Kolombiya ve İspanyol lezzetlerini karıştırmanın yollarını bulmak — bir keresinde romesco soslu patacones yaptım ve ev arkadaşım hayatında yediği en iyi şey olduğunu söyledi, ve aylardır o iltifatın keyfini çıkarıyorum. Kendine gülmeyi bilen birini istiyorum, çünkü hayat her şeyi ciddiye almak için çok kısa ve en çok sevdiğim insanlar korkunç bir günde bile komik bir şey bulabilen insanlar.",
+    "de": "Ich arbeite im digitalen Marketing für eine Lifestyle-Marke in Barcelona, was bedeutet dass meine Tage eine Mischung aus Content-Strategie, Analytik und dem Versuch sind Dinge in sozialen Medien mühelos aussehen zu lassen obwohl in Wirklichkeit nichts daran mühelos ist — aber ich genieße die kreative Seite davon wirklich, herauszufinden was Menschen dazu bringt mit dem Scrollen aufzuhören und tatsächlich aufzupassen. Ich bin in Medellín aufgewachsen und vor vier Jahren nach Spanien gezogen als sich eine Gelegenheit ergab zu der ich nicht nein sagen konnte, und obwohl Kolumbien zu verlassen eines der schwersten Dinge war die ich je getan habe stellte sich Barcelona als die Art von Stadt heraus die einen langsam und dann vollständig in sich verliebt macht. Was ich am meisten an zu Hause vermisse ist die Energie — die Art wie die Leute in Medellín mit ihrem ganzen Körper reden, die Musik die aus jedem Fenster kommt, die Art wie meine Familie jedes Treffen in eine volle Produktion mit genug Essen verwandelt um die ganze Nachbarschaft zu ernähren — und ich versuche diese Wärme in mein Leben hier zu bringen auch wenn die Kultur um mich herum zurückhaltender ist. Ich verbringe die meisten meiner Wochenenden am Strand oder schlendere durch das Gotische Viertel und finde kleine Läden und Cafés die ich irgendwie vorher nie bemerkt habe, und ich habe eine ernsthafte Obsession mit den Naturweinbars in Poble-sec entwickelt die meine kolumbianischen Freunde zu Hause absolut nicht verstehen würden. Ich koche viel und meine Spezialität ist es Wege zu finden kolumbianische und spanische Aromen zu mischen — ich habe einmal Patacones mit Romesco-Sauce gemacht und meine Mitbewohnerin sagte es sei das Beste was sie je gegessen hat, und ich zehre seit Monaten von diesem Kompliment. Ich möchte jemanden der über sich selbst lachen kann, weil das Leben zu kurz ist um alles ernst zu nehmen und die Menschen die ich am meisten liebe sind diejenigen die selbst an einem schrecklichen Tag etwas Lustiges finden können.",
+    "fr": "Je travaille dans le marketing digital pour une marque lifestyle à Barcelone, ce qui signifie que mes journées sont un mélange de stratégie de contenu, d''analytique et d''essayer de faire paraître les choses sans effort sur les réseaux sociaux alors qu''en réalité rien n''est sans effort — mais j''apprécie vraiment le côté créatif, comprendre ce qui fait que les gens arrêtent de défiler et prêtent vraiment attention. J''ai grandi à Medellín et j''ai déménagé en Espagne il y a quatre ans quand une opportunité s''est présentée à laquelle je ne pouvais pas dire non, et même si quitter la Colombie a été l''une des choses les plus difficiles que j''aie jamais faites, Barcelone s''est révélée être le genre de ville qui te fait tomber amoureux lentement puis complètement. Ce qui me manque le plus de chez moi c''est l''énergie — la façon dont les gens à Medellín parlent avec tout leur corps, la musique qui sort de chaque fenêtre, la façon dont ma famille transforme tout rassemblement en une production complète avec assez de nourriture pour nourrir tout le quartier — et j''essaie d''apporter cette chaleur dans ma vie ici même quand la culture autour de moi est plus réservée. Je passe la plupart de mes week-ends à la plage ou à flâner dans le Quartier Gothique en trouvant des petites boutiques et des cafés que je n''avais étrangement jamais remarqués avant, et j''ai développé une sérieuse obsession pour les bars à vin naturel de Poble-sec que mes amis colombiens ne comprendraient absolument pas. Je cuisine beaucoup et ma spécialité c''est de trouver des moyens de mélanger les saveurs colombiennes et espagnoles — j''ai fait une fois des patacones avec de la sauce romesco et ma colocataire a dit que c''était la meilleure chose qu''elle ait jamais mangée, et je vis sur ce compliment depuis des mois. Je veux quelqu''un qui sait rire de soi-même, parce que la vie est trop courte pour tout prendre au sérieux et les personnes que j''aime le plus sont celles qui peuvent trouver quelque chose de drôle même dans une journée terrible.",
+    "es": "Trabajo en marketing digital para una marca de estilo de vida en Barcelona, lo que significa que mis días son una mezcla de estrategia de contenido, analítica e intentar que las cosas se vean sin esfuerzo en redes sociales cuando en realidad nada es sin esfuerzo — pero genuinamente disfruto el lado creativo, descubrir qué hace que la gente deje de hacer scroll y realmente preste atención. Crecí en Medellín y me mudé a España hace cuatro años cuando surgió una oportunidad a la que no podía decir que no, y aunque dejar Colombia fue una de las cosas más difíciles que he hecho, Barcelona resultó ser el tipo de ciudad que te enamora lentamente y después por completo. Lo que más extraño de casa es la energía — la forma en que la gente en Medellín habla con todo el cuerpo, la música saliendo de cada ventana, la forma en que mi familia convierte cualquier reunión en una producción completa con suficiente comida para alimentar a todo el barrio — e intento traer esa calidez a mi vida aquí aunque la cultura a mi alrededor sea más reservada. Paso la mayoría de mis fines de semana en la playa o paseando por el Barrio Gótico encontrando tienditas y cafés que de alguna manera nunca había notado antes, y he desarrollado una seria obsesión con los bares de vino natural en Poble-sec que mis amigos colombianos de vuelta en casa absolutamente no entenderían. Cocino mucho y mi especialidad es encontrar formas de mezclar sabores colombianos y españoles — una vez hice patacones con salsa romesco y mi compañera de piso dijo que era lo mejor que había comido en su vida, y llevo meses viviendo de ese cumplido. Quiero a alguien que sepa reírse de sí mismo, porque la vida es demasiado corta para tomarse todo en serio y las personas que más quiero son las que pueden encontrar algo gracioso incluso en un día terrible."
+  }'::jsonb,
+  photo_urls = ARRAY['https://vrbwdyfiyncffvsrscsz.supabase.co/storage/v1/object/public/profile-photos/seed/carolina_medina_1.jpg'],
+  country_code = 'CO',
+  city_id = 'medellin',
+  city_name = 'Medellín',
+  current_country_code = 'ES',
+  current_city_id = 'barcelona',
+  current_city_name = 'Barcelona',
+  interface_language = 'es',
+  is_active = true,
+  is_onboarded = true,
+  age_verified = true,
+  eula_accepted_at = NOW(),
+  privacy_consent_at = NOW(),
+  daily_requests_sent = 0,
+  daily_requests_reset_at = CURRENT_DATE
+WHERE id = 'a0000000-0000-0000-0000-000000000130';

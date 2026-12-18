@@ -168,7 +168,7 @@ export default function RequestsScreen() {
     if (!user) return;
 
     const channel = supabase
-      .channel(`match_requests_${user.id}`)
+      .channel(`match_requests_${user.id}_${Date.now()}`)
       .on(
         'postgres_changes',
         {
@@ -193,7 +193,7 @@ export default function RequestsScreen() {
     if (!user) return;
 
     const channel = supabase
-      .channel(`likes_${user.id}`)
+      .channel(`likes_${user.id}_${Date.now()}`)
       .on(
         'postgres_changes',
         {

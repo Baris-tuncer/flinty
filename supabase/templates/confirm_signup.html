@@ -1,0 +1,55 @@
+<table width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: #f7f7f7; padding: 40px 20px; font-family: Arial, Helvetica, sans-serif;">
+  <tr>
+    <td align="center">
+      <table width="600" border="0" cellspacing="0" cellpadding="0" style="max-width: 600px; width: 100%;">
+        <tr>
+          <td style="background-color: #ffffff; border-radius: 16px; padding: 48px 40px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+            <table width="100%" border="0" cellspacing="0" cellpadding="0">
+              <tr>
+                <td align="center" style="padding: 0 0 32px 0;">
+                  <span style="font-family: 'Brush Script MT', 'Segoe Script', 'Apple Chancery', cursive; font-size: 42px; font-weight: 700; color: #E8636F; letter-spacing: 1px;">Flinty</span>
+                </td>
+              </tr>
+              <tr>
+                <td align="center" style="padding: 0 0 8px 0; font-size: 26px; font-weight: 700; color: #C94080; line-height: 1.3;">
+                  {{ if eq .Data.interface_language "tr" }}Flinty'ye Hoş Geldin{{ else if eq .Data.interface_language "de" }}Willkommen bei Flinty{{ else if eq .Data.interface_language "fr" }}Bienvenue sur Flinty{{ else if eq .Data.interface_language "es" }}Bienvenido a Flinty{{ else }}Welcome to Flinty{{ end }}
+                </td>
+              </tr>
+              <tr>
+                <td align="center" style="padding: 0 0 32px 0; font-size: 16px; color: #999999; line-height: 1.6;">
+                  {{ if eq .Data.interface_language "tr" }}Yakınındaki gerçek insanlarla tanış{{ else if eq .Data.interface_language "de" }}Lerne echte Menschen in deiner Nähe kennen{{ else if eq .Data.interface_language "fr" }}Rencontrez des gens authentiques près de chez vous{{ else if eq .Data.interface_language "es" }}Conoce gente genuina cerca de ti{{ else }}Meet genuine people near you{{ end }}
+                </td>
+              </tr>
+              <tr>
+                <td align="center" style="padding: 0 0 24px 0; font-size: 16px; color: #555555; line-height: 1.6;">
+                  {{ if eq .Data.interface_language "tr" }}E-posta adresini doğrulamak için aşağıdaki kodu kullan.{{ else if eq .Data.interface_language "de" }}Verwende den folgenden Code, um deine E-Mail-Adresse zu bestätigen.{{ else if eq .Data.interface_language "fr" }}Utilise le code ci-dessous pour vérifier ton adresse e-mail.{{ else if eq .Data.interface_language "es" }}Usa el código a continuación para verificar tu dirección de correo electrónico.{{ else }}Use the code below to verify your email address.{{ end }}
+                </td>
+              </tr>
+              <tr>
+                <td align="center" style="padding: 0 0 32px 0;">
+                  <table border="0" cellspacing="0" cellpadding="0">
+                    <tr>
+                      <td align="center" style="background-color: #FFF0F2; border-radius: 12px; padding: 20px 48px; border: 2px dashed #E8636F;">
+                        <span style="font-size: 36px; font-weight: 700; color: #E8636F; letter-spacing: 8px; font-family: 'Courier New', monospace;">{{ .Token }}</span>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td align="center" style="font-size: 13px; color: #999999; line-height: 1.6;">
+                  {{ if eq .Data.interface_language "tr" }}Bu kod 1 saat içinde geçerliliğini yitirecektir. Hesap oluşturmadıysan bu e-postayı güvenle yoksayabilirsin.{{ else if eq .Data.interface_language "de" }}Dieser Code läuft in 1 Stunde ab. Wenn du kein Konto erstellt hast, kannst du diese E-Mail ignorieren.{{ else if eq .Data.interface_language "fr" }}Ce code expirera dans 1 heure. Si tu n'as pas créé de compte, tu peux ignorer cet e-mail.{{ else if eq .Data.interface_language "es" }}Este código expirará en 1 hora. Si no creaste una cuenta, puedes ignorar este correo.{{ else }}This code will expire in 1 hour. If you didn't create an account, you can safely ignore this email.{{ end }}
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td align="center" style="padding: 32px 20px 0 20px;">
+            <span style="font-size: 12px; color: #b0b0b0;">&copy; 2026 Flinty</span>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>

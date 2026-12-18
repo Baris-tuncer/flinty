@@ -126,7 +126,7 @@ function AnimatedFlintyLogo() {
 type Mode = 'initial' | 'email' | 'otp' | 'forgotPassword' | 'forgotOtp';
 
 export default function LoginScreen() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const router = useRouter();
   const [fontsLoaded] = useFonts({ Pacifico_400Regular });
   const [mode, setMode] = useState<Mode>('initial');
@@ -202,7 +202,10 @@ export default function LoginScreen() {
 
       const { error } = await supabase.auth.signInWithOtp({
         email: email.trim(),
-        options: { captchaToken: captchaToken || undefined },
+        options: {
+          captchaToken: captchaToken || undefined,
+          data: { interface_language: i18n.language },
+        },
       });
       resetCaptcha();
       if (error) {
@@ -245,7 +248,10 @@ export default function LoginScreen() {
     try {
       const { error } = await supabase.auth.signInWithOtp({
         email: forgotEmail.trim(),
-        options: { captchaToken: captchaToken || undefined },
+        options: {
+          captchaToken: captchaToken || undefined,
+          data: { interface_language: i18n.language },
+        },
       });
       resetCaptcha();
       if (error) {

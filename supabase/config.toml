@@ -243,15 +243,25 @@ otp_expiry = 3600
 # admin_email = "admin@email.com"
 # sender_name = "Admin"
 
+[auth.email.template.confirm_signup]
+subject = "Your Flinty verification code"
+content_path = "./supabase/templates/confirm_signup.html"
+
+[auth.email.template.reset_password]
+subject = "Reset your Flinty password"
+content_path = "./supabase/templates/reset_password.html"
+
 [auth.email.template.magic_link]
 subject = "Your Flinty verification code"
 content_path = "./supabase/templates/magic_link.html"
 
-# Uncomment to customize notification email template
-# [auth.email.notification.password_changed]
-# enabled = true
-# subject = "Your password has been changed"
-# content_path = "./templates/password_changed_notification.html"
+[auth.email.template.change_email]
+subject = "Confirm your new email"
+content_path = "./supabase/templates/change_email.html"
+
+[auth.email.template.invite]
+subject = "You're invited to Flinty"
+content_path = "./supabase/templates/invite_user.html"
 
 [auth.sms]
 # Allow/disallow new user signups via SMS to your project.

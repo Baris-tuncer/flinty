@@ -69,7 +69,7 @@ export function UnreadProvider({ children }: { children: React.ReactNode }) {
     if (!user?.id) return;
 
     const channel = supabase
-      .channel(`unread_${user.id}`)
+      .channel(`unread_${user.id}_${Date.now()}`)
       .on(
         'postgres_changes',
         { event: '*', schema: 'public', table: 'messages' },

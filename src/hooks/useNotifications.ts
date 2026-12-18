@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { AppState } from 'react-native';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
 
@@ -43,12 +44,22 @@ export function useNotifications() {
     fetchNotifications();
   }, [fetchNotifications]);
 
+  // Refetch when app comes to foreground
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state === 'active') fetchNotifications();
+    });
+    return () => sub.remove();
+  }, [fetchNotifications]);
+
   // Realtime subscription for new notifications
   useEffect(() => {
     if (!user?.id) return;
 
+    const channelName = `notifications:${user.id}:${Date.now()}`;
+
     const channel = supabase
-      .channel('notifications')
+      .channel(channelName)
       .on(
         'postgres_changes',
         {
