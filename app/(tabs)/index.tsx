@@ -294,10 +294,14 @@ export default function DiscoverScreen() {
       }
     } else {
       // Increment daily likes count
+      const newCount = myProfile.daily_likes_sent + 1;
       await supabase
         .from('profiles')
-        .update({ daily_likes_sent: myProfile.daily_likes_sent + 1 })
+        .update({ daily_likes_sent: newCount })
         .eq('id', user.id);
+
+      // Update local state so limit check works
+      myProfile.daily_likes_sent = newCount;
 
       sendPushNotification('new_like', {
         liker_id: user.id,

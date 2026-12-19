@@ -94,10 +94,14 @@ export function ProfileDetailModal({
 
       if (!error) {
         // Increment daily requests
+        const newCount = myProfile.daily_requests_sent + 1;
         await supabase
           .from('profiles')
-          .update({ daily_requests_sent: myProfile.daily_requests_sent + 1 })
+          .update({ daily_requests_sent: newCount })
           .eq('id', user.id);
+
+        // Update local state so limit check works
+        myProfile.daily_requests_sent = newCount;
 
         sendPushNotification('match_request', {
           sender_id: user.id,
